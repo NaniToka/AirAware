@@ -1,0 +1,131 @@
+"""Assistant chat, user preferences, and authentication schemas."""
+
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel, EmailStr, Field
+
+from app.schemas.common import LocationRef, SupportedLanguage
+from app.schemas.decision import DecisionEngineOutput
+
+
+class AuthRegisterRequest(BaseModel):
+    """Optional account creation request."""
+
+    email: EmailStr
+    password: str = Field(..., min_length=8, max_length=128)
+    display_name: str = Field(default="Community Member", min_length=1, max_length=120)
+    preferred_language: SupportedLanguage = SupportedLanguage.EN
+
+
+class AuthLoginRequest(BaseModel):
+    """Account sign-in request."""
+
+    email: EmailStr
+    password: str = Field(..., min_length=1, max_length=128)
+
+
+class AuthSessionResponse(BaseModel):
+    """Session bootstrap or login payload."""
+
+    user_id: str
+    display_name: str
+    email: Optional[str] = None
+    is_anonymous: bool
+    preferred_language: SupportedLanguage
+    access_token: str
+    token_type: str = "bearer"
+
+
+class UserPreferencesPayload(BaseModel):
+    """Editable user context for personalization without sensitive medical collection."""
+
+    preferred_language: SupportedLanguage = SupportedLanguage.EN
+    preferred_location: LocationRef = Field(
+        default_factory=lambda: LocationRef(
+            id="delhi",
+            name="New Delhi",
+            country="India",
+            region="Delhi",
+            latitude=28.6139,
+            longitude=77.209,
+            timezone_name="Asia/Kolkata",
+        )
+    )
+    persona: str = Field(default="family", max_length=40)
+    commute_mode: str = Field(default="public_bus", max_length=40)
+    commute_duration_minutes: int = Field(default=35, ge=0, le=360)
+    work_schedule: Dict[str, Any] = Field(
+        default_factory=lambda: {"start_hour": 9, "end_hour": 17, "days": "mon-fri"}
+    )
+    activity_preferences: Dict[str, Any] = Field(
+        default_factory=lambda: {
+            "outdoor_frequency": "daily",
+            "preferred_window": "morning",
+            "intensity": "moderate",
+            "household_size": 3,
+        }
+    )
+    indoor_resources: Dict[str, Any] = Field(
+        default_factory=lambda: {
+            "has_air_purifier": False,
+            "has_kitchen_exhaust": True,
+            "housing_type": "apartment",
+            "can_control_windows": True,
+            "cooking_smoke_level": "moderate",
+            "uses_incense_or_candles": False,
+        }
+    )
+    accessibility_preferences: Dict[str, Any] = Field(
+        default_factory=lambda: {"simple_language": True, "high_contrast_charts": False}
+    )
+
+
+class AssistantChatRequest(BaseModel):
+    """Context-aware conversational request to AirAware AI."""
+
+    message: str = Field(..., min_length=1, max_length=2000)
+    session_id: Optional[str] = Field(default=None, max_length=64)
+    latitude: Optional[float] = Field(default=None, ge=-90.0, le=90.0)
+    longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0)
+    location_name: Optional[str] = Field(default=None, max_length=120)
+    language: Optional[SupportedLanguage] = None
+
+
+class KnowledgeSourceCitation(BaseModel):
+    """Authoritative reference document metadata attached to AI responses."""
+
+    id: str
+    title: str
+    source: str
+    published_or_updated: str
+    jurisdiction: str
+    applicable_standard: str
+    reference_url: str
+
+
+class StructuredAssistantReply(BaseModel):
+    """Structured 6-section grounded response returned by the GenAI assistant."""
+
+    direct_answer: str
+    environmental_context: str
+    personalized_recommendations: List[str]
+    explanation: str
+    sustainable_alternative: str
+    data_limitations: str
+    safety_disclaimer: str
+
+
+class AssistantChatResponse(BaseModel):
+    """Full conversational turn response with trace and source citations."""
+
+    session_id: str
+    message_id: str
+    language: SupportedLanguage
+    structured_reply: StructuredAssistantReply
+    formatted_text: str
+    sources: List[KnowledgeSourceCitation]
+    decision_output: DecisionEngineOutput
+    model_used: str
+    used_fallback: bool
+    safety_checks_passed: bool
+    created_at: str
