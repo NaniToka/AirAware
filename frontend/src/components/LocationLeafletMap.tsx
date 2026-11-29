@@ -22,7 +22,7 @@ export function LocationLeafletMap({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = L.map(containerRef.current, {
-      center: [location.latitude, location.longitude],
+      center: [28.6139, 77.209],
       zoom: 11,
       zoomControl: true,
     });
