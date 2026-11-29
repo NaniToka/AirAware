@@ -123,23 +123,23 @@ export function AssistantPage({
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-brown-950">
             AirAware GenAI Environmental Assistant
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-brown-700">
             Grounded in {location.name}&apos;s live telemetry, your lifestyle preferences, deterministic rules, and authoritative WHO/EPA/CPCB sources.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <label htmlFor="chat-lang" className="text-xs font-medium text-slate-300">
+          <label htmlFor="chat-lang" className="text-xs font-medium text-brown-800">
             Response Language:
           </label>
           <select
             id="chat-lang"
             value={selectedLang}
             onChange={(e) => setSelectedLang(e.target.value as SupportedLanguage)}
-            className="min-h-[42px] rounded-xl border border-slate-700 bg-[#101a2e] px-3 text-xs font-medium text-slate-100"
+            className="min-h-[42px] rounded-xl border border-cream-400 bg-white px-3 text-xs font-medium text-brown-950"
           >
             <option value="en">English</option>
             <option value="hi">हिन्दी (Hindi)</option>
@@ -149,17 +149,17 @@ export function AssistantPage({
       </div>
 
       {/* Chat Transcript Region */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0b1220] p-4 sm:p-5 space-y-5 min-h-[360px]">
+      <div className="rounded-2xl border border-cream-300 bg-cream-50 p-4 sm:p-5 space-y-5 min-h-[340px] shadow-sm">
         {turns.length === 0 && (
           <div className="flex flex-col items-center justify-center py-8 text-center space-y-3">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brown-50 border border-brown-200 text-brown-700">
               <Bot className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="text-base font-semibold text-slate-100">
+            <h2 className="text-base font-semibold text-brown-950">
               Ask about air quality, indoor protection, or sustainable commutes
             </h2>
-            <p className="max-w-lg text-xs text-slate-400 leading-relaxed">
-              Every reply follows a traceable 6-part structure (Direct answer, Environmental context, Personalized advice, Reason, Sustainable alternative, Limitations) and never invents live readings.
+            <p className="max-w-lg text-xs text-brown-700 leading-relaxed">
+              Every advisory reply follows a traceable 6-part structure (Direct answer, Environmental context, Personalized advice, Reason, Sustainable alternative, Limitations) and never invents live readings.
             </p>
           </div>
         )}
@@ -168,7 +168,7 @@ export function AssistantPage({
           if (turn.role === "user") {
             return (
               <div key={turn.id} className="flex justify-end">
-                <div className="max-w-xl rounded-2xl rounded-ee-sm bg-emerald-600/90 px-4 py-3 text-sm font-medium text-slate-950">
+                <div className="max-w-xl rounded-2xl rounded-ee-sm bg-brown-600 px-4 py-3 text-sm font-medium text-white shadow-sm">
                   {turn.userText}
                 </div>
               </div>
@@ -185,19 +185,19 @@ export function AssistantPage({
             return (
               <article
                 key={turn.id}
-                className="max-w-2xl rounded-2xl rounded-es-sm border border-slate-800 bg-[#101a2e] p-4 space-y-3"
+                className="max-w-2xl rounded-2xl rounded-es-sm border border-cream-300 bg-white p-4 shadow-sm space-y-3"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream-300 pb-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brown-700">
                     <Bot className="h-4 w-4" aria-hidden="true" />
                     <span>AirAware AI</span>
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-brown-500">
                     {engineBadge}
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-100 leading-relaxed">{r.direct_answer}</p>
+                <p className="text-sm text-brown-950 leading-relaxed">{r.direct_answer}</p>
 
                 {r.personalized_recommendations.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -207,7 +207,7 @@ export function AssistantPage({
                         type="button"
                         onClick={() => void sendMessage(hint)}
                         disabled={sending}
-                        className="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-200 hover:bg-cyan-500/20"
+                        className="rounded-full border border-brown-300 bg-cream-100 px-3 py-1 text-xs font-medium text-brown-800 hover:bg-brown-50"
                       >
                         {hint}
                       </button>
@@ -221,42 +221,42 @@ export function AssistantPage({
           return (
             <article
               key={turn.id}
-              className="max-w-3xl rounded-2xl rounded-es-sm border border-slate-800 bg-[#101a2e] p-5 space-y-4"
+              className="max-w-3xl rounded-2xl rounded-es-sm border border-cream-300 bg-white p-5 shadow-sm space-y-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream-300 pb-2.5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brown-700">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>AirAware AI • Safety Verified</span>
                 </span>
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[11px] text-brown-500">
                   {engineBadge}
                 </span>
               </div>
 
               <div className="space-y-3 text-sm">
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-brown-700">
                     1. Direct Answer
                   </h3>
-                  <p className="mt-1 font-medium text-slate-100 leading-relaxed">
+                  <p className="mt-1 font-medium text-brown-950 leading-relaxed">
                     {r.direct_answer}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <div className="rounded-xl border border-cream-300 bg-cream-100 p-3">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-brown-600">
                     2. Environmental Context
                   </h3>
-                  <p className="mt-1 text-xs text-slate-200 leading-relaxed">
+                  <p className="mt-1 text-xs text-brown-900 leading-relaxed">
                     {r.environmental_context}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-brown-700">
                     3. Personalized Recommendations
                   </h3>
-                  <ul className="mt-1 list-disc space-y-1 ps-5 text-slate-200">
+                  <ul className="mt-1 list-disc space-y-1 ps-5 text-brown-900">
                     {r.personalized_recommendations.map((rec, i) => (
                       <li key={i}>{rec}</li>
                     ))}
@@ -264,27 +264,27 @@ export function AssistantPage({
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="rounded-xl border border-cream-300 bg-cream-100 p-3">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-brown-600">
                       4. Why It Matters
                     </h3>
-                    <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                    <p className="mt-1 text-xs text-brown-800 leading-relaxed">
                       {r.explanation}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                  <div className="rounded-xl border border-brown-200 bg-brown-50 p-3">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-brown-800">
                       5. Sustainable Alternative
                     </h3>
-                    <p className="mt-1 text-xs text-slate-200 leading-relaxed">
+                    <p className="mt-1 text-xs text-brown-900 leading-relaxed">
                       {r.sustainable_alternative}
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3 text-xs text-slate-400 space-y-1">
+                <div className="rounded-xl border border-cream-300 bg-cream-100 p-3 text-xs text-brown-700 space-y-1">
                   <p>
-                    <strong className="text-slate-300">Data Limitations:</strong>{" "}
+                    <strong className="text-brown-900">Data Limitations:</strong>{" "}
                     {r.data_limitations}
                   </p>
                   <p>{r.safety_disclaimer}</p>
@@ -293,7 +293,7 @@ export function AssistantPage({
 
               {res.sources.length > 0 && (
                 <div className="pt-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-brown-600 mb-2">
                     Grounded Sources
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -303,7 +303,7 @@ export function AssistantPage({
                         href={src.reference_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200 hover:bg-emerald-500/20"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-cream-400 bg-cream-100 px-3 py-1 text-xs font-medium text-brown-800 hover:bg-brown-50"
                       >
                         <span>{src.title}</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -319,7 +319,7 @@ export function AssistantPage({
         })}
 
         {sending && (
-          <div className="text-xs text-cyan-300 flex items-center gap-2">
+          <div className="text-xs text-brown-700 flex items-center gap-2 font-medium">
             <Sparkles className="h-4 w-4 animate-pulse" aria-hidden="true" />
             <span>Evaluating decision rules and generating grounded explanation...</span>
           </div>
@@ -334,7 +334,7 @@ export function AssistantPage({
             type="button"
             onClick={() => void sendMessage(prompt)}
             disabled={sending}
-            className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1.5 text-xs text-emerald-200 hover:bg-emerald-500/20"
+            className="rounded-full border border-cream-400 bg-white px-3.5 py-1.5 text-xs font-medium text-brown-800 shadow-sm hover:border-brown-400 hover:bg-cream-50"
           >
             {prompt}
           </button>
@@ -358,13 +358,13 @@ export function AssistantPage({
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleTextareaKeyDown}
             placeholder="Ask anything about today's air quality, routines, indoor hacks, or sustainable choices... (Enter to send, Shift+Enter for newline)"
-            className="w-full rounded-xl border border-slate-700 bg-[#101a2e] p-3.5 text-sm text-slate-100 placeholder:text-slate-400"
+            className="w-full rounded-xl border border-cream-400 bg-white p-3.5 text-sm text-brown-950 placeholder:text-brown-400 shadow-sm"
           />
         </div>
         <button
           type="submit"
           disabled={sending || !input.trim()}
-          className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+          className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-brown-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-brown-700 disabled:opacity-50"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>Send</span>

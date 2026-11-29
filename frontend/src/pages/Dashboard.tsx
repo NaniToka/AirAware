@@ -59,16 +59,16 @@ export function Dashboard({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-brown-900 sm:text-3xl">
             {t.dashboardGreeting}
           </h1>
-          <p className="mt-1 text-sm text-slate-400">{t.dashboardSubtitle}</p>
+          <p className="mt-1 text-sm text-brown-600">{t.dashboardSubtitle}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => onNavigate("daily-planner")}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-brown-600 px-4 text-sm font-semibold text-white shadow-sm hover:bg-brown-700"
           >
             <CalendarClock className="h-4 w-4" aria-hidden="true" />
             <span>{t.generatePlan}</span>
@@ -76,15 +76,15 @@ export function Dashboard({
           <button
             type="button"
             onClick={() => onNavigate("assistant")}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 text-sm font-medium text-cyan-200 hover:bg-cyan-500/20"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-brown-300 bg-white px-4 text-sm font-semibold text-brown-800 hover:bg-cream-200"
           >
-            <Bot className="h-4 w-4" aria-hidden="true" />
+            <Bot className="h-4 w-4 text-brown-600" aria-hidden="true" />
             <span>{t.nav.assistant}</span>
           </button>
         </div>
       </div>
 
-      {/* Top Hero Grid: Map + Live AQI + Weather */}
+      {/* Row 1: Map + Live AQI + Weather */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 xl:items-stretch">
         <div className="md:col-span-2 xl:col-span-4">
           <LocationLeafletMap
@@ -101,17 +101,17 @@ export function Dashboard({
         </div>
       </div>
 
-      {/* Pollutants + Quick AI Ask */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="xl:col-span-8 space-y-3">
+      {/* Row 2: 2x2 Pollutants + Quick AI Ask */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-stretch">
+        <div className="xl:col-span-8 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-brown-600">
               Key Pollutants vs WHO 2021 Guidelines
             </h2>
             <button
               type="button"
               onClick={() => onNavigate("air-quality")}
-              className="text-xs font-medium text-cyan-300 hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-brown-700 hover:text-brown-900 hover:underline inline-flex items-center gap-1"
             >
               <span>Inspect all pollutants</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,15 +120,15 @@ export function Dashboard({
           <PollutantGrid pollutants={airQuality?.pollutants ?? []} compact />
         </div>
 
-        <section className="xl:col-span-4 airaware-card rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-[#101a2e] to-[#0b1628] p-5 flex flex-col justify-between">
+        <section className="xl:col-span-4 airaware-card rounded-2xl border border-brown-300 bg-gradient-to-br from-white to-cream-200 p-5 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 text-cyan-300">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <h2 className="text-sm font-semibold uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-brown-700">
+              <Sparkles className="h-4 w-4 text-brown-600" aria-hidden="true" />
+              <h2 className="text-xs font-bold uppercase tracking-wider">
                 {t.askQuickLabel}
               </h2>
             </div>
-            <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+            <p className="mt-2 text-xs text-brown-700 leading-relaxed">
               Ask about jogging outdoors, opening windows, indoor cooking smoke, or low-emission commutes grounded in {location.name}&apos;s live data.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -141,7 +141,7 @@ export function Dashboard({
                   key={chip}
                   type="button"
                   onClick={() => onNavigate("assistant", chip)}
-                  className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200 hover:bg-emerald-500/20"
+                  className="rounded-full border border-brown-300 bg-white px-3 py-1 text-xs font-medium text-brown-800 hover:bg-brown-100"
                 >
                   {chip}
                 </button>
@@ -159,11 +159,11 @@ export function Dashboard({
               value={quickQuestion}
               onChange={(e) => setQuickQuestion(e.target.value)}
               placeholder={t.askQuickPlaceholder}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#080f1d] px-3.5 text-sm text-slate-100 placeholder:text-slate-400"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-white px-3.5 text-sm text-brown-900 placeholder:text-brown-400"
             />
             <button
               type="submit"
-              className="w-full min-h-[44px] rounded-xl bg-cyan-400 text-sm font-semibold text-slate-950 hover:bg-cyan-300"
+              className="w-full min-h-[44px] rounded-xl bg-brown-600 text-sm font-semibold text-white hover:bg-brown-700"
             >
               Ask Context-Aware Assistant
             </button>
@@ -171,8 +171,8 @@ export function Dashboard({
         </section>
       </div>
 
-      {/* Trends + Heatmap */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+      {/* Row 3: Equal-height TrendChart + Compact WatchlistTable */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-stretch">
         <div className="xl:col-span-7">
           <TrendChart trends={trends} />
         </div>
@@ -185,15 +185,16 @@ export function Dashboard({
         </div>
       </div>
 
+      {/* Row 4: Full-width 24-Hour Exposure Matrix */}
       <ForecastHeatmap trends={trends} />
 
-      {/* Decision Engine Explainable Recommendations */}
+      {/* Row 5: Explainable Recommendations */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">
+          <h2 className="text-lg font-bold text-brown-900">
             Explainable Recommendations for {location.name}
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-brown-600">
             Generated deterministically before GenAI prose so recommendations stay grounded in measured telemetry.
           </p>
         </div>

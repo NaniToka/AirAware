@@ -93,10 +93,10 @@ export function DailyPlannerPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-brown-900">
           AI Personalized Daily Routine Planner
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-brown-600">
           Tailors morning, commute, workout, and evening routines for {location.name} based on live air quality, winter stagnation, and your schedule.
         </p>
       </div>
@@ -106,20 +106,20 @@ export function DailyPlannerPage({
           e.preventDefault();
           void generate();
         }}
-        className="rounded-2xl border border-slate-800 bg-[#101a2e] p-5 space-y-4"
+        className="rounded-2xl border border-cream-300 bg-white p-5 space-y-4 shadow-sm"
       >
         <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <legend className="text-xs font-bold uppercase tracking-wider text-brown-600">
             Select Persona Profile
           </legend>
           <div className="flex flex-wrap gap-2">
             {PERSONA_OPTIONS.map((opt) => (
               <label
                 key={opt.id}
-                className={`min-h-[42px] cursor-pointer inline-flex items-center gap-2 rounded-xl border px-3.5 text-xs font-medium ${
+                className={`min-h-[42px] cursor-pointer inline-flex items-center gap-2 rounded-xl border px-3.5 text-xs font-semibold ${
                   persona === opt.id
-                    ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
-                    : "border-slate-700 bg-[#0d1628] text-slate-300"
+                    ? "border-brown-700 bg-brown-600 text-white"
+                    : "border-cream-400 bg-cream-100 text-brown-800 hover:bg-cream-200"
                 }`}
               >
                 <input
@@ -137,14 +137,14 @@ export function DailyPlannerPage({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label htmlFor="planner-commute" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="planner-commute" className="block text-xs font-semibold text-brown-700 mb-1">
               Primary Commute Mode
             </label>
             <select
               id="planner-commute"
               value={commuteMode}
               onChange={(e) => setCommuteMode(e.target.value)}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
             >
               <option value="two_wheeler">Two-Wheeler / Scooter</option>
               <option value="public_bus">Public Bus</option>
@@ -157,14 +157,14 @@ export function DailyPlannerPage({
           </div>
 
           <div>
-            <label htmlFor="planner-activity" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="planner-activity" className="block text-xs font-semibold text-brown-700 mb-1">
               Outdoor Activity Preference
             </label>
             <select
               id="planner-activity"
               value={activityPref}
               onChange={(e) => setActivityPref(e.target.value)}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
             >
               <option value="jogging">Morning Jog / Run</option>
               <option value="brisk_walk">Brisk Evening Walk</option>
@@ -175,7 +175,7 @@ export function DailyPlannerPage({
           </div>
 
           <div>
-            <label htmlFor="planner-start" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="planner-start" className="block text-xs font-semibold text-brown-700 mb-1">
               Work / Study Hours ({startHour}:00 – {endHour}:00)
             </label>
             <div className="flex gap-2">
@@ -187,7 +187,7 @@ export function DailyPlannerPage({
                 value={startHour}
                 onChange={(e) => setStartHour(Number(e.target.value))}
                 aria-label="Start hour"
-                className="w-1/2 min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+                className="w-1/2 min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
               />
               <input
                 type="number"
@@ -196,13 +196,13 @@ export function DailyPlannerPage({
                 value={endHour}
                 onChange={(e) => setEndHour(Number(e.target.value))}
                 aria-label="End hour"
-                className="w-1/2 min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+                className="w-1/2 min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="planner-duration" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="planner-duration" className="block text-xs font-semibold text-brown-700 mb-1">
               Commute One-Way (min)
             </label>
             <input
@@ -212,13 +212,13 @@ export function DailyPlannerPage({
               max={240}
               value={duration}
               onChange={(e) => setDuration(Number(e.target.value))}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm text-slate-300">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm text-brown-800">
             <input
               type="checkbox"
               checked={hasPurifier}
@@ -230,7 +230,7 @@ export function DailyPlannerPage({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[46px] inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+            className="min-h-[46px] inline-flex items-center gap-2 rounded-xl bg-brown-600 px-5 text-sm font-semibold text-white hover:bg-brown-700"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
             <span>{loading ? "Generating Plan..." : "Regenerate Personalized Plan"}</span>
@@ -240,12 +240,12 @@ export function DailyPlannerPage({
 
       {plan && (
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#0d1628] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cream-300 bg-white p-4 shadow-sm">
             <div className="flex items-start gap-3">
-              <CalendarCheck2 className="mt-0.5 h-5 w-5 text-emerald-400 shrink-0" aria-hidden="true" />
+              <CalendarCheck2 className="mt-0.5 h-5 w-5 text-brown-600 shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="text-base font-semibold text-slate-100">{plan.summary}</h2>
-                <p className="mt-0.5 text-xs text-slate-400">{plan.disclaimer}</p>
+                <h2 className="text-base font-bold text-brown-900">{plan.summary}</h2>
+                <p className="mt-0.5 text-xs text-brown-600">{plan.disclaimer}</p>
               </div>
             </div>
             <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${badge.badgeClass}`}>
@@ -257,24 +257,24 @@ export function DailyPlannerPage({
             {plan.slots.map((slot) => (
               <article
                 key={slot.phase}
-                className="airaware-card rounded-2xl border border-slate-800 bg-[#101a2e] p-4 space-y-2.5"
+                className="airaware-card rounded-2xl border border-cream-300 bg-white p-4 space-y-2.5 shadow-sm"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-300">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brown-700">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{slot.time_window}</span>
                   </span>
-                  <span className="rounded-full border border-slate-700 bg-[#0d1628] px-2.5 py-0.5 text-[11px] text-slate-300">
+                  <span className="rounded-full border border-cream-300 bg-cream-100 px-2.5 py-0.5 text-[11px] font-medium text-brown-700">
                     {slot.phase}
                   </span>
                 </div>
-                <h3 className="text-sm font-semibold text-slate-100">{slot.action_title}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{slot.guidance}</p>
-                <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-2.5 text-xs">
-                  <p className="text-emerald-300">
+                <h3 className="text-sm font-bold text-brown-900">{slot.action_title}</h3>
+                <p className="text-sm text-brown-800 leading-relaxed">{slot.guidance}</p>
+                <div className="rounded-xl border border-cream-300 bg-cream-100 p-2.5 text-xs">
+                  <p className="text-brown-800">
                     <strong>Low-emission swap:</strong> {slot.low_emission_alternative}
                   </p>
-                  <p className="mt-1 text-slate-400">{slot.evidence_note}</p>
+                  <p className="mt-1 text-brown-600">{slot.evidence_note}</p>
                 </div>
               </article>
             ))}

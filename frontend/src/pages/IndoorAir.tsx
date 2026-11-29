@@ -81,18 +81,18 @@ export function IndoorAirPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-brown-900">
           Indoor Air Quality Assistant
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-brown-600">
           Practical ventilation timing, cooking smoke reduction, filtration, and dust control adapted to {location.name}&apos;s outdoor conditions.
         </p>
       </div>
 
       {/* Explicit Non-Sensor Transparency Banner */}
-      <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-100">
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
-        <p className="leading-relaxed">
+      <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+        <p className="leading-relaxed font-medium">
           {guidance?.sensor_limitation_notice ??
             "Important limitation: Without indoor air-quality sensors inside your home, AirAware AI provides context-aware indoor guidance rather than measured indoor PM2.5 readings."}
         </p>
@@ -103,18 +103,18 @@ export function IndoorAirPage({
           e.preventDefault();
           void evaluate();
         }}
-        className="rounded-2xl border border-slate-800 bg-[#101a2e] p-5 space-y-4"
+        className="rounded-2xl border border-cream-300 bg-white p-5 space-y-4 shadow-sm"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="indoor-housing" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="indoor-housing" className="block text-xs font-semibold text-brown-700 mb-1">
               Housing Type
             </label>
             <select
               id="indoor-housing"
               value={housingType}
               onChange={(e) => setHousingType(e.target.value)}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
             >
               <option value="apartment">Apartment / Flat</option>
               <option value="independent_house">Independent House</option>
@@ -123,14 +123,14 @@ export function IndoorAirPage({
           </div>
 
           <div>
-            <label htmlFor="indoor-cooking" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="indoor-cooking" className="block text-xs font-semibold text-brown-700 mb-1">
               Daily Cooking Smoke Level
             </label>
             <select
               id="indoor-cooking"
               value={cookingSmoke}
               onChange={(e) => setCookingSmoke(e.target.value)}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
             >
               <option value="low">Low (Steaming / Induction)</option>
               <option value="moderate">Moderate (Daily Home Cooking)</option>
@@ -139,7 +139,7 @@ export function IndoorAirPage({
           </div>
 
           <div>
-            <label htmlFor="indoor-size" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="indoor-size" className="block text-xs font-semibold text-brown-700 mb-1">
               Household Members
             </label>
             <input
@@ -149,16 +149,16 @@ export function IndoorAirPage({
               max={20}
               value={householdSize}
               onChange={(e) => setHouseholdSize(Number(e.target.value))}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-100 px-3 text-sm text-brown-900"
             />
           </div>
         </div>
 
         <fieldset className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <legend className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+          <legend className="text-xs font-bold uppercase tracking-wider text-brown-600 mb-1">
             Household Equipment &amp; Habits
           </legend>
-          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-slate-800 bg-[#0d1628] px-3.5 text-sm text-slate-200">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-cream-300 bg-cream-100 px-3.5 text-sm text-brown-900">
             <input
               type="checkbox"
               checked={hasPurifier}
@@ -166,7 +166,7 @@ export function IndoorAirPage({
             />
             <span>Have a HEPA Air Purifier</span>
           </label>
-          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-slate-800 bg-[#0d1628] px-3.5 text-sm text-slate-200">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-cream-300 bg-cream-100 px-3.5 text-sm text-brown-900">
             <input
               type="checkbox"
               checked={hasExhaust}
@@ -174,7 +174,7 @@ export function IndoorAirPage({
             />
             <span>Have Kitchen Exhaust / Chimney</span>
           </label>
-          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-slate-800 bg-[#0d1628] px-3.5 text-sm text-slate-200">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-cream-300 bg-cream-100 px-3.5 text-sm text-brown-900">
             <input
               type="checkbox"
               checked={canWindows}
@@ -182,7 +182,7 @@ export function IndoorAirPage({
             />
             <span>Can Control Exterior Windows</span>
           </label>
-          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-slate-800 bg-[#0d1628] px-3.5 text-sm text-slate-200">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-cream-300 bg-cream-100 px-3.5 text-sm text-brown-900">
             <input
               type="checkbox"
               checked={usesIncense}
@@ -196,7 +196,7 @@ export function IndoorAirPage({
           <button
             type="submit"
             disabled={loading}
-            className="min-h-[46px] rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+            className="min-h-[46px] rounded-xl bg-brown-600 px-5 text-sm font-semibold text-white hover:bg-brown-700"
           >
             {loading ? "Evaluating..." : "Update Indoor Air Guidance"}
           </button>
@@ -205,14 +205,14 @@ export function IndoorAirPage({
 
       {guidance && (
         <section className="space-y-4">
-          <div className="rounded-2xl border border-cyan-500/35 bg-[#101a2e] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-2xl border border-brown-300 bg-white p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div className="flex items-start gap-3">
-              <Home className="mt-0.5 h-5 w-5 text-cyan-300 shrink-0" aria-hidden="true" />
+              <Home className="mt-0.5 h-5 w-5 text-brown-600 shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="text-base font-semibold text-slate-100">
+                <h2 className="text-base font-bold text-brown-900">
                   {guidance.ventilation_verdict}
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-0.5 text-xs text-brown-600">
                   Outdoor AQI: {guidance.outdoor_aqi ?? "Unavailable"} • PM2.5:{" "}
                   {guidance.outdoor_pm25 !== null ? `${guidance.outdoor_pm25} µg/m³` : "—"}
                   {guidance.recommended_ventilation_window
@@ -227,26 +227,26 @@ export function IndoorAirPage({
             {guidance.guidance_items.map((item) => (
               <article
                 key={item.topic}
-                className="airaware-card rounded-2xl border border-slate-800 bg-[#101a2e] p-4 space-y-2.5"
+                className="airaware-card rounded-2xl border border-cream-300 bg-white p-4 space-y-2.5 shadow-sm"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-100">{item.title}</h3>
-                  <span className="rounded-full border border-slate-700 bg-[#0d1628] px-2.5 py-0.5 text-[11px] uppercase text-cyan-200">
+                  <h3 className="text-sm font-bold text-brown-900">{item.title}</h3>
+                  <span className="rounded-full border border-brown-300 bg-brown-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-brown-800">
                     {item.priority}
                   </span>
                 </div>
-                <p className="text-sm text-emerald-200">{item.recommendation}</p>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-sm font-medium text-brown-700">{item.recommendation}</p>
+                <p className="text-xs text-brown-700 leading-relaxed">
                   <strong>Timing:</strong> {item.timing_advice}
                 </p>
-                <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-2.5 text-xs space-y-1">
-                  <p className="text-slate-300 flex items-start gap-1.5">
-                    <AlertCircle className="h-3.5 w-3.5 mt-0.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                <div className="rounded-xl border border-cream-300 bg-cream-100 p-2.5 text-xs space-y-1">
+                  <p className="text-brown-800 flex items-start gap-1.5">
+                    <AlertCircle className="h-3.5 w-3.5 mt-0.5 text-brown-600 shrink-0" aria-hidden="true" />
                     <span>
                       <strong>Low-cost hack:</strong> {item.low_cost_hack}
                     </span>
                   </p>
-                  <p className="text-slate-400">{item.reason}</p>
+                  <p className="text-brown-600">{item.reason}</p>
                 </div>
               </article>
             ))}

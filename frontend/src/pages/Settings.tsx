@@ -65,21 +65,21 @@ export function SettingsPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+        <h1 className="text-2xl font-bold tracking-tight text-brown-950">
           Personalization &amp; Privacy Settings
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-brown-700">
           Customize your lifestyle profile without providing sensitive medical diagnoses or persistent location tracking.
         </p>
       </div>
 
       <form
         onSubmit={handlePrefsSubmit}
-        className="rounded-2xl border border-slate-800 bg-[#101a2e] p-5 space-y-5"
+        className="rounded-2xl border border-cream-300 bg-white p-5 shadow-sm space-y-5"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label htmlFor="pref-language" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="pref-language" className="block text-xs font-medium text-brown-800 mb-1">
               Preferred Language
             </label>
             <select
@@ -91,7 +91,7 @@ export function SettingsPage({
                   preferred_language: e.target.value as SupportedLanguage,
                 }))
               }
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-50 px-3 text-sm text-brown-950"
             >
               <option value="en">English</option>
               <option value="hi">हिन्दी (Hindi)</option>
@@ -100,14 +100,14 @@ export function SettingsPage({
           </div>
 
           <div>
-            <label htmlFor="pref-persona" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="pref-persona" className="block text-xs font-medium text-brown-800 mb-1">
               Household / Lifestyle Role
             </label>
             <select
               id="pref-persona"
               value={formState.persona}
               onChange={(e) => setFormState((prev) => ({ ...prev, persona: e.target.value }))}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-50 px-3 text-sm text-brown-950"
             >
               <option value="family">Family with Children</option>
               <option value="student">College Student</option>
@@ -118,14 +118,14 @@ export function SettingsPage({
           </div>
 
           <div>
-            <label htmlFor="pref-commute" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="pref-commute" className="block text-xs font-medium text-brown-800 mb-1">
               Default Commute Mode
             </label>
             <select
               id="pref-commute"
               value={formState.commute_mode}
               onChange={(e) => setFormState((prev) => ({ ...prev, commute_mode: e.target.value }))}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-50 px-3 text-sm text-brown-950"
             >
               <option value="public_bus">Public Bus</option>
               <option value="metro_rail">Metro / Rail</option>
@@ -140,19 +140,19 @@ export function SettingsPage({
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           {savedFlag ? (
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span>Preferences saved to your isolated profile.</span>
             </span>
           ) : (
-            <span className="text-xs text-slate-400">
-              Active Workspace ID: <code className="text-slate-300">{session?.user_id.slice(0, 8) ?? "..."}</code>
+            <span className="text-xs text-brown-600">
+              Active Workspace ID: <code className="font-mono text-brown-800">{session?.user_id.slice(0, 8) ?? "..."}</code>
             </span>
           )}
 
           <button
             type="submit"
-            className="min-h-[46px] inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+            className="min-h-[46px] inline-flex items-center gap-2 rounded-xl bg-brown-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-brown-700"
           >
             <Save className="h-4 w-4" aria-hidden="true" />
             <span>Save Preferences</span>
@@ -161,11 +161,11 @@ export function SettingsPage({
       </form>
 
       {/* Optional Account Sync */}
-      <section className="rounded-2xl border border-slate-800 bg-[#101a2e] p-5 space-y-4">
+      <section className="rounded-2xl border border-cream-300 bg-white p-5 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <UserCheck className="h-5 w-5 text-cyan-300" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-slate-100">
+            <UserCheck className="h-5 w-5 text-brown-600" aria-hidden="true" />
+            <h2 className="text-base font-semibold text-brown-950">
               Optional Account Sign-In ({session?.is_anonymous ? "Guest Mode" : session?.email})
             </h2>
           </div>
@@ -174,10 +174,10 @@ export function SettingsPage({
               type="button"
               onClick={() => setAuthMode("register")}
               aria-pressed={authMode === "register"}
-              className={`min-h-[38px] rounded-lg border px-3 text-xs font-medium ${
+              className={`min-h-[38px] rounded-lg border px-3 text-xs font-medium transition-colors ${
                 authMode === "register"
-                  ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-200"
-                  : "border-slate-700 bg-[#0d1628] text-slate-300"
+                  ? "border-brown-600 bg-brown-600 text-white"
+                  : "border-cream-400 bg-cream-50 text-brown-800 hover:bg-cream-100"
               }`}
             >
               Create Account
@@ -186,10 +186,10 @@ export function SettingsPage({
               type="button"
               onClick={() => setAuthMode("login")}
               aria-pressed={authMode === "login"}
-              className={`min-h-[38px] rounded-lg border px-3 text-xs font-medium ${
+              className={`min-h-[38px] rounded-lg border px-3 text-xs font-medium transition-colors ${
                 authMode === "login"
-                  ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-200"
-                  : "border-slate-700 bg-[#0d1628] text-slate-300"
+                  ? "border-brown-600 bg-brown-600 text-white"
+                  : "border-cream-400 bg-cream-50 text-brown-800 hover:bg-cream-100"
               }`}
             >
               Sign In
@@ -200,7 +200,7 @@ export function SettingsPage({
         <form onSubmit={handleAuthSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {authMode === "register" && (
             <div>
-              <label htmlFor="auth-name" className="block text-xs font-medium text-slate-300 mb-1">
+              <label htmlFor="auth-name" className="block text-xs font-medium text-brown-800 mb-1">
                 Display Name
               </label>
               <input
@@ -211,13 +211,13 @@ export function SettingsPage({
                 required
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+                className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-50 px-3 text-sm text-brown-950"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-email" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="auth-email" className="block text-xs font-medium text-brown-800 mb-1">
               Email Address
             </label>
             <input
@@ -228,13 +228,13 @@ export function SettingsPage({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-50 px-3 text-sm text-brown-950"
             />
             <span className="error-msg">Enter a valid email address (you@example.com).</span>
           </div>
 
           <div>
-            <label htmlFor="auth-password" className="block text-xs font-medium text-slate-300 mb-1">
+            <label htmlFor="auth-password" className="block text-xs font-medium text-brown-800 mb-1">
               Password (min 8 chars)
             </label>
             <input
@@ -246,16 +246,16 @@ export function SettingsPage({
               autoComplete={authMode === "register" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full min-h-[46px] rounded-xl border border-slate-700 bg-[#0d1628] px-3 text-sm text-slate-100"
+              className="w-full min-h-[46px] rounded-xl border border-cream-400 bg-cream-50 px-3 text-sm text-brown-950"
             />
             <span className="error-msg">Password must be at least 8 characters.</span>
           </div>
 
           <div className="sm:col-span-3 flex items-center justify-between gap-3">
-            <span className="text-xs text-cyan-200">{authMessage ?? ""}</span>
+            <span className="text-xs font-medium text-brown-700">{authMessage ?? ""}</span>
             <button
               type="submit"
-              className="min-h-[44px] rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-5 text-sm font-medium text-cyan-100 hover:bg-cyan-500/25"
+              className="min-h-[44px] rounded-xl border border-brown-600 bg-brown-50 px-5 text-sm font-medium text-brown-800 hover:bg-brown-100"
             >
               {authMode === "register" ? "Register & Save Workspace" : "Sign In"}
             </button>

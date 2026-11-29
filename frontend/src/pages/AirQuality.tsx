@@ -62,24 +62,24 @@ export function AirQualityPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-brown-900">
             Air Quality Telemetry &amp; Pollutant Breakdown
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-brown-600">
             Source-verified AQI and individual pollutant readings without synthetic index averaging.
           </p>
         </div>
         <button
           type="button"
           onClick={loadSources}
-          className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#101a2e] px-4 text-xs font-medium text-cyan-200 hover:border-cyan-400/50"
+          className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-brown-300 bg-white px-4 text-xs font-semibold text-brown-800 hover:bg-cream-200"
         >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
+          <BookOpen className="h-4 w-4 text-brown-600" aria-hidden="true" />
           <span>Inspect Methodology &amp; Standards</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
         <div className="lg:col-span-4">
           <AqiGaugeCard data={airQuality} loading={loading} />
         </div>
@@ -89,7 +89,7 @@ export function AirQualityPage({
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-slate-100">
+        <h2 className="text-base font-bold text-brown-900">
           All Monitored Pollutants ({airQuality?.location.name ?? "Selected Location"})
         </h2>
         <PollutantGrid pollutants={airQuality?.pollutants ?? []} />
@@ -98,32 +98,32 @@ export function AirQualityPage({
       <ForecastHeatmap trends={trends} />
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-slate-100">
+        <h2 className="text-base font-bold text-brown-900">
           Plain-Language Pollutant Explainers
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {POLLUTANT_EXPLAINERS.map((item) => (
             <article
               key={item.code}
-              className="airaware-card rounded-2xl border border-slate-800 bg-[#101a2e] p-4 flex flex-col justify-between gap-3"
+              className="airaware-card rounded-2xl border border-cream-300 bg-white p-4 shadow-sm flex flex-col justify-between gap-3"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-lg bg-cyan-500/15 px-2.5 py-1 font-mono text-xs font-bold text-cyan-200">
+                  <span className="rounded-lg bg-brown-100 border border-brown-300 px-2.5 py-1 font-mono text-xs font-bold text-brown-800">
                     {item.code}
                   </span>
-                  <h3 className="text-sm font-semibold text-slate-100">{item.name}</h3>
+                  <h3 className="text-sm font-bold text-brown-900">{item.name}</h3>
                 </div>
-                <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+                <p className="mt-2 text-xs text-brown-700 leading-relaxed">
                   <strong>Common urban sources:</strong> {item.origin}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onExplainPollutant(item.query)}
-                className="self-start min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-medium text-emerald-200 hover:bg-emerald-500/20"
+                className="self-start min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-brown-300 bg-cream-100 px-3 text-xs font-semibold text-brown-800 hover:bg-cream-200"
               >
-                <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                <Info className="h-3.5 w-3.5 text-brown-600" aria-hidden="true" />
                 <span>Ask AI to explain {item.code}</span>
               </button>
             </article>
@@ -132,19 +132,19 @@ export function AirQualityPage({
       </section>
 
       {sources.length > 0 && (
-        <section className="rounded-2xl border border-slate-800 bg-[#0d1628] p-5 space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+        <section className="rounded-2xl border border-cream-300 bg-white p-5 space-y-3 shadow-sm">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-brown-600">
             Authoritative Air Quality References
           </h2>
           <ul className="space-y-2 text-xs">
             {sources.map((src) => (
               <li
                 key={src.id}
-                className="rounded-xl border border-slate-800 bg-[#101a2e] p-3 flex flex-wrap items-center justify-between gap-2"
+                className="rounded-xl border border-cream-300 bg-cream-100 p-3 flex flex-wrap items-center justify-between gap-2"
               >
                 <div>
-                  <p className="font-semibold text-slate-100">{src.title}</p>
-                  <p className="text-slate-400">
+                  <p className="font-semibold text-brown-900">{src.title}</p>
+                  <p className="text-brown-600">
                     {src.source} • {src.applicable_standard} ({src.published_or_updated})
                   </p>
                 </div>
@@ -152,7 +152,7 @@ export function AirQualityPage({
                   href={src.reference_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-cyan-300 hover:underline"
+                  className="font-semibold text-brown-700 hover:underline"
                 >
                   View source
                 </a>
