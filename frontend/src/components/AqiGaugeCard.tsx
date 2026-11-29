@@ -14,26 +14,25 @@ export function AqiGaugeCard({ data, loading }: AqiGaugeCardProps) {
   const statusMeta = getStatusBadgeMeta(data?.status ?? "unavailable");
   const aqiVal = data?.aqi ?? null;
 
-  // Map AQI 0-350 onto semi-circular gauge stroke dasharray
   const radius = 72;
   const circumference = Math.PI * radius;
   const ratio = aqiVal !== null ? Math.min(Math.max(aqiVal / 350, 0.04), 1) : 0;
   const dashOffset = circumference * (1 - ratio);
 
   return (
-    <section className="airaware-card h-full flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#101a2e] p-5 shadow-lg">
+    <section className="airaware-card h-full flex flex-col justify-between rounded-2xl border border-cream-300 bg-white p-5 shadow-sm">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-brown-600">
               Live Air Quality Index
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-brown-500">
               {data?.aqi_standard ?? "US EPA AQI (Open-Meteo)"}
             </p>
           </div>
           <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${statusMeta.className}`}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${statusMeta.className}`}
           >
             <Clock className="h-3 w-3" aria-hidden="true" />
             <span>{loading ? "Syncing..." : statusMeta.label}</span>
@@ -55,7 +54,7 @@ export function AqiGaugeCard({ data, loading }: AqiGaugeCardProps) {
               <path
                 d="M 18 92 A 72 72 0 0 1 162 92"
                 fill="none"
-                stroke="rgba(148,163,184,0.18)"
+                stroke="#e6dacb"
                 strokeWidth="12"
                 strokeLinecap="round"
               />
@@ -72,7 +71,7 @@ export function AqiGaugeCard({ data, loading }: AqiGaugeCardProps) {
               )}
             </svg>
             <div className="-mt-12 flex flex-col items-center text-center">
-              <p className="font-mono text-4xl font-bold leading-none tracking-tight text-slate-100">
+              <p className="font-mono text-4xl font-bold leading-none tracking-tight text-brown-900">
                 {aqiVal !== null ? aqiVal : "—"}
               </p>
               <span
@@ -85,25 +84,25 @@ export function AqiGaugeCard({ data, loading }: AqiGaugeCardProps) {
           </div>
         </div>
 
-        <p className="mt-4 text-sm text-slate-300 leading-relaxed">
+        <p className="mt-4 text-sm text-brown-800 leading-relaxed">
           {data?.health_advisory_summary ??
             "Connect to live telemetry to inspect air quality guidance."}
         </p>
 
         {data?.data_notice && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-200">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-2.5 text-xs text-amber-950">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
             <span>{data.data_notice}</span>
           </div>
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-cream-300 pt-3 text-xs text-brown-600">
         <span>
           Observed: {formatTimestamp(data?.observation_timestamp, data?.location.timezone_name)}
         </span>
         {data?.dominant_pollutant && (
-          <span className="font-mono text-cyan-300">
+          <span className="font-mono font-semibold text-brown-700">
             Driver: {data.dominant_pollutant.replace("_", ".")}
           </span>
         )}

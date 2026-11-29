@@ -72,18 +72,18 @@ export function LocationLeafletMap({
       const badgeLabel = st.us_aqi !== null ? String(st.us_aqi) : "—";
       const icon = L.divIcon({
         className: "airaware-map-pin",
-        html: `<div style="background:${meta.hex};color:#07101f;font-weight:700;font-size:11px;min-width:32px;height:26px;padding:0 6px;border-radius:9999px;display:flex;align-items:center;justify-content:center;border:2px solid #0b1220;box-shadow:0 4px 12px rgba(0,0,0,0.45);">${badgeLabel}</div>`,
+        html: `<div style="background:${meta.hex};color:#ffffff;font-weight:700;font-size:11px;min-width:32px;height:26px;padding:0 6px;border-radius:9999px;display:flex;align-items:center;justify-content:center;border:2px solid #ffffff;box-shadow:0 3px 10px rgba(44,27,18,0.35);">${badgeLabel}</div>`,
         iconSize: [36, 28],
         iconAnchor: [18, 14],
       });
 
       const marker = L.marker([st.latitude, st.longitude], { icon });
       marker.bindPopup(
-        `<div style="font-family:system-ui,sans-serif;min-width:160px;">
+        `<div style="font-family:system-ui,sans-serif;min-width:160px;color:#2c1b12;">
           <strong>${st.name}</strong><br/>
           <span>US AQI: <strong>${badgeLabel}</strong> (${meta.label})</span><br/>
           <span>PM2.5: ${st.pm25 !== null ? `${st.pm25} µg/m³` : "Unavailable"}</span><br/>
-          <small style="color:#64748b;">Source: ${st.source_type}</small>
+          <small style="color:#765c4d;">Source: ${st.source_type}</small>
         </div>`
       );
       marker.addTo(group);
@@ -91,20 +91,20 @@ export function LocationLeafletMap({
   }, [location, airQuality]);
 
   return (
-    <div className="relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-[#09111f]">
+    <div className="relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-cream-300 bg-white shadow-sm">
       <div
         ref={containerRef}
         className={`w-full flex-1 ${heightClass}`}
         role="region"
         aria-label={`Interactive air quality map centered on ${location.name}`}
       />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0b1220] px-4 py-2.5 text-[11px] text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream-300 bg-cream-100 px-4 py-2.5 text-[11px] font-medium text-brown-700">
         <span>Open-Meteo spatial grid nodes around {location.name}.</span>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-emerald-300 whitespace-nowrap">● Good (0–50)</span>
-          <span className="text-amber-300 whitespace-nowrap">◐ Mod (51–100)</span>
-          <span className="text-orange-300 whitespace-nowrap">▲ USG (101–150)</span>
-          <span className="text-red-300 whitespace-nowrap">◆ Unhealthy (151+)</span>
+          <span className="text-emerald-800 whitespace-nowrap">● Good (0–50)</span>
+          <span className="text-amber-800 whitespace-nowrap">◐ Mod (51–100)</span>
+          <span className="text-orange-800 whitespace-nowrap">▲ USG (101–150)</span>
+          <span className="text-red-800 whitespace-nowrap">◆ Unhealthy (151+)</span>
         </div>
       </div>
     </div>

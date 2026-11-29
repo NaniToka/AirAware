@@ -5,43 +5,43 @@ interface ForecastHeatmapProps {
 }
 
 function cellTone(aqi: number | null): { bg: string; text: string } {
-  if (aqi === null) return { bg: "bg-slate-800/60", text: "text-slate-400" };
-  if (aqi <= 50) return { bg: "bg-emerald-500/25 border-emerald-500/40", text: "text-emerald-200" };
-  if (aqi <= 100) return { bg: "bg-amber-500/25 border-amber-400/40", text: "text-amber-200" };
-  if (aqi <= 150) return { bg: "bg-orange-500/25 border-orange-500/40", text: "text-orange-200" };
-  if (aqi <= 200) return { bg: "bg-red-500/30 border-red-500/45", text: "text-red-100" };
-  return { bg: "bg-purple-500/35 border-purple-500/50", text: "text-purple-100" };
+  if (aqi === null) return { bg: "bg-cream-100 border-cream-300", text: "text-brown-600" };
+  if (aqi <= 50) return { bg: "bg-emerald-50 border-emerald-300", text: "text-emerald-900" };
+  if (aqi <= 100) return { bg: "bg-amber-50 border-amber-300", text: "text-amber-950" };
+  if (aqi <= 150) return { bg: "bg-orange-50 border-orange-300", text: "text-orange-950" };
+  if (aqi <= 200) return { bg: "bg-red-50 border-red-300", text: "text-red-900" };
+  return { bg: "bg-purple-50 border-purple-300", text: "text-purple-950" };
 }
 
 export function ForecastHeatmap({ trends }: ForecastHeatmapProps) {
   const recent = (trends?.points ?? []).slice(-24);
 
   return (
-    <section className="airaware-card rounded-2xl border border-slate-800/90 bg-[#101a2e] p-5">
+    <section className="airaware-card rounded-2xl border border-cream-300 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-brown-600">
             24-Hour Exposure Matrix
           </h2>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-brown-500">
             Scan hourly US AQI intensity to time errands &amp; ventilation windows.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-[11px] text-slate-400">
+        <div className="flex items-center gap-2.5 text-[11px] font-medium text-brown-700">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded bg-emerald-500/60" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded bg-emerald-500" aria-hidden="true" />
             ≤50
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded bg-amber-400/60" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded bg-amber-500" aria-hidden="true" />
             51–100
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded bg-orange-500/60" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded bg-orange-500" aria-hidden="true" />
             101–150
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded bg-red-500/70" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded bg-red-600" aria-hidden="true" />
             151+
           </span>
         </div>
@@ -57,13 +57,13 @@ export function ForecastHeatmap({ trends }: ForecastHeatmapProps) {
                 className={`rounded-xl border px-2 py-2 text-center ${tone.bg}`}
                 title={`${pt.hour_label}: AQI ${pt.us_aqi ?? "Unavailable"}, PM2.5 ${pt.pm25 ?? "—"} µg/m³`}
               >
-                <p className="text-[10px] font-medium text-slate-300">
+                <p className="text-[10px] font-semibold text-brown-700">
                   {pt.hour_label.slice(7, 12)}
                 </p>
                 <p className={`mt-0.5 font-mono text-sm font-bold ${tone.text}`}>
                   {pt.us_aqi ?? "—"}
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[10px] text-brown-500">
                   {pt.is_forecast ? "Fcst" : "Obs"}
                 </p>
               </div>
@@ -71,7 +71,7 @@ export function ForecastHeatmap({ trends }: ForecastHeatmapProps) {
           })}
         </div>
       ) : (
-        <p className="mt-4 text-sm text-slate-400">Hourly forecast matrix unavailable.</p>
+        <p className="mt-4 text-sm text-brown-600">Hourly forecast matrix unavailable.</p>
       )}
     </section>
   );

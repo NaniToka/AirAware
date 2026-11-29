@@ -17,10 +17,10 @@ interface TrendChartProps {
 type MetricKey = "us_aqi" | "pm25" | "pm10" | "no2";
 
 const METRIC_LABELS: Record<MetricKey, { label: string; color: string; unit: string }> = {
-  us_aqi: { label: "US AQI", color: "#22d3ee", unit: "AQI" },
-  pm25: { label: "PM2.5", color: "#10b981", unit: "µg/m³" },
-  pm10: { label: "PM10", color: "#f59e0b", unit: "µg/m³" },
-  no2: { label: "NO₂", color: "#a855f7", unit: "µg/m³" },
+  us_aqi: { label: "US AQI", color: "#7c4222", unit: "AQI" },
+  pm25: { label: "PM2.5", color: "#935a36", unit: "µg/m³" },
+  pm10: { label: "PM10", color: "#b45309", unit: "µg/m³" },
+  no2: { label: "NO₂", color: "#633219", unit: "µg/m³" },
 };
 
 export function TrendChart({ trends }: TrendChartProps) {
@@ -38,19 +38,19 @@ export function TrendChart({ trends }: TrendChartProps) {
   }));
 
   return (
-    <section className="airaware-card rounded-2xl border border-slate-800/90 bg-[#101a2e] p-5">
+    <section className="airaware-card h-full flex flex-col justify-between rounded-2xl border border-cream-300 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-brown-600">
             Hourly Trajectory &amp; Exposure Windows
           </h2>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Lowest modeled exposure:{" "}
-            <span className="font-medium text-emerald-300">
+          <p className="mt-0.5 text-xs text-brown-600">
+            Lowest exposure:{" "}
+            <span className="font-semibold text-emerald-800">
               {trends?.lowest_exposure_window ?? "—"}
             </span>{" "}
             • Peak:{" "}
-            <span className="font-medium text-orange-300">
+            <span className="font-semibold text-brown-800">
               {trends?.peak_pollution_window ?? "—"}
             </span>
           </p>
@@ -63,10 +63,10 @@ export function TrendChart({ trends }: TrendChartProps) {
               type="button"
               onClick={() => setMetric(key)}
               aria-pressed={metric === key}
-              className={`min-h-[36px] rounded-lg px-2.5 text-xs font-medium border ${
+              className={`min-h-[36px] rounded-lg px-2.5 text-xs font-semibold border transition-colors ${
                 metric === key
-                  ? "bg-cyan-500/15 text-cyan-200 border-cyan-400/50"
-                  : "bg-[#0d1628] text-slate-300 border-slate-700/80 hover:border-slate-500"
+                  ? "bg-brown-600 text-white border-brown-700"
+                  : "bg-cream-100 text-brown-800 border-cream-300 hover:bg-cream-200"
               }`}
             >
               {METRIC_LABELS[key].label}
@@ -75,32 +75,33 @@ export function TrendChart({ trends }: TrendChartProps) {
         </div>
       </div>
 
-      <div className="mt-4 h-64 w-full min-w-0">
+      <div className="mt-4 flex-1 min-h-[260px] w-full min-w-0">
         {chartData.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
               <defs>
                 <linearGradient id="airawareTrendGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={cfg.color} stopOpacity={0.38} />
-                  <stop offset="95%" stopColor={cfg.color} stopOpacity={0.02} />
+                  <stop offset="5%" stopColor={cfg.color} stopOpacity={0.32} />
+                  <stop offset="95%" stopColor={cfg.color} stopOpacity={0.03} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.14)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(124,66,34,0.12)" />
               <XAxis
                 dataKey="shortHour"
-                stroke="#94a3b8"
+                stroke="#765c4d"
                 fontSize={11}
                 tickLine={false}
                 minTickGap={24}
               />
-              <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} />
+              <YAxis stroke="#765c4d" fontSize={11} tickLine={false} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#0b1220",
-                  borderColor: "rgba(56,189,248,0.35)",
+                  backgroundColor: "#ffffff",
+                  borderColor: "#d1bfa9",
                   borderRadius: "0.75rem",
-                  color: "#f1f5f9",
+                  color: "#2c1b12",
                   fontSize: "12px",
+                  boxShadow: "0 10px 25px rgba(44,27,18,0.12)",
                 }}
                 formatter={(val: any) => [`${val ?? "—"} ${cfg.unit}`, cfg.label]}
                 labelFormatter={(_l, payload) => payload?.[0]?.payload?.label ?? ""}
@@ -109,14 +110,14 @@ export function TrendChart({ trends }: TrendChartProps) {
                 type="monotone"
                 dataKey={metric}
                 stroke={cfg.color}
-                strokeWidth={2.2}
+                strokeWidth={2.4}
                 fill="url(#airawareTrendGrad)"
                 connectNulls
               />
             </AreaChart>
           </ResponsiveContainer>
         ) : (
-          <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-slate-800 text-sm text-slate-400">
+          <div className="flex h-full min-h-[240px] items-center justify-center rounded-xl border border-dashed border-cream-300 text-sm text-brown-600">
             Hourly pollution timeline unavailable for this location.
           </div>
         )}
