@@ -60,17 +60,17 @@ export function OnboardingDialog({
       onCancel={onClose}
       className="airaware-dialog"
     >
-      <div className="p-6 space-y-5">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-700/60 pb-4">
+      <div className="p-6 space-y-5 bg-white text-brown-900">
+        <div className="flex items-start justify-between gap-4 border-b border-cream-300 pb-4">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brown-600 text-white">
               <Wind className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h1 id={titleId} className="text-xl font-semibold text-slate-100">
+              <h1 id={titleId} className="text-xl font-bold text-brown-900">
                 Welcome to AirAware AI
               </h1>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-brown-600">
                 Understand the air. Make smarter choices. Breathe better.
               </p>
             </div>
@@ -79,13 +79,13 @@ export function OnboardingDialog({
             type="button"
             onClick={onClose}
             aria-label="Close setup dialog"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-slate-700/70 text-slate-300 hover:bg-slate-800"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-cream-300 text-brown-700 hover:bg-cream-200"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="text-sm text-slate-300 leading-relaxed">
+        <p className="text-sm text-brown-800 leading-relaxed">
           AirAware AI combines verified air-quality and weather data with a deterministic decision engine and GenAI explanations so you can adapt outdoor plans, indoor ventilation, and commutes during urban smog.
         </p>
 
@@ -97,7 +97,7 @@ export function OnboardingDialog({
           className="space-y-4"
         >
           <fieldset className="space-y-2">
-            <legend className="text-sm font-medium text-slate-200">Preferred Language</legend>
+            <legend className="text-sm font-semibold text-brown-900">Preferred Language</legend>
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
@@ -108,7 +108,7 @@ export function OnboardingDialog({
               ).map((opt) => (
                 <label
                   key={opt.code}
-                  className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-sm text-slate-200 hover:border-emerald-500/50"
+                  className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-cream-300 bg-cream-100 px-3 py-2 text-sm text-brown-900 hover:border-brown-500"
                 >
                   <input
                     type="radio"
@@ -124,7 +124,7 @@ export function OnboardingDialog({
           </fieldset>
 
           <div className="space-y-1.5">
-            <label htmlFor="onboarding-city" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="onboarding-city" className="block text-sm font-semibold text-brown-900">
               Primary City
             </label>
             <select
@@ -134,7 +134,7 @@ export function OnboardingDialog({
                 const match = cities.find((c) => c.id === e.target.value);
                 if (match) setSelectedLoc(match);
               }}
-              className="w-full min-h-[48px] rounded-lg border border-slate-700 bg-slate-900 px-3 text-slate-100"
+              className="w-full min-h-[48px] rounded-lg border border-cream-400 bg-cream-100 px-3 text-brown-900"
             >
               {cities.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -145,14 +145,14 @@ export function OnboardingDialog({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="onboarding-persona" className="block text-sm font-medium text-slate-200">
+            <label htmlFor="onboarding-persona" className="block text-sm font-semibold text-brown-900">
               Household or Daily Role
             </label>
             <select
               id="onboarding-persona"
               value={persona}
               onChange={(e) => setPersona(e.target.value)}
-              className="w-full min-h-[48px] rounded-lg border border-slate-700 bg-slate-900 px-3 text-slate-100"
+              className="w-full min-h-[48px] rounded-lg border border-cream-400 bg-cream-100 px-3 text-brown-900"
             >
               {PERSONAS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -166,13 +166,13 @@ export function OnboardingDialog({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[48px] rounded-lg border border-slate-700 px-4 text-sm font-medium text-slate-300 hover:bg-slate-800"
+              className="min-h-[48px] rounded-lg border border-cream-400 px-4 text-sm font-medium text-brown-800 hover:bg-cream-200"
             >
               Skip for now
             </button>
             <button
               type="submit"
-              className="min-h-[48px] rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+              className="min-h-[48px] rounded-lg bg-brown-600 px-5 text-sm font-semibold text-white hover:bg-brown-700"
             >
               Open Dashboard
             </button>

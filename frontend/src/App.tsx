@@ -91,7 +91,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100dvb] flex flex-col lg:flex-row bg-[#070b14] text-slate-100">
+      <div className="min-h-[100dvb] flex flex-col lg:flex-row bg-cream-100 text-brown-900">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
@@ -120,7 +120,7 @@ export function App() {
             {error && (
               <div
                 role="alert"
-                className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-xs text-red-200"
+                className="mb-5 rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs font-medium text-red-900"
               >
                 {error}
               </div>
@@ -210,7 +210,7 @@ export function App() {
             )}
           </main>
 
-          <footer className="border-t border-slate-800/80 bg-[#090f1d] px-6 py-3 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <footer className="border-t border-cream-300 bg-white px-6 py-3 text-xs text-brown-700 flex flex-wrap items-center justify-between gap-2">
             <span>
               AirAware AI • Environmental telemetry via Open-Meteo; guidance only, not medical advice.
             </span>
