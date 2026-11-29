@@ -14,64 +14,64 @@ const CATEGORY_META: Record<AqiCategory, AqiVisualMeta> = {
   good: {
     label: "Good",
     shortLabel: "Good",
-    hex: "#10b981",
-    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-    borderClass: "border-emerald-500/40",
-    textClass: "text-emerald-300",
+    hex: "#059669",
+    badgeClass: "bg-emerald-50 text-emerald-900 border-emerald-300",
+    borderClass: "border-emerald-300",
+    textClass: "text-emerald-800",
     iconSymbol: "●",
   },
   moderate: {
     label: "Moderate",
     shortLabel: "Moderate",
-    hex: "#eab308",
-    badgeClass: "bg-amber-500/15 text-amber-200 border-amber-400/40",
-    borderClass: "border-amber-400/40",
-    textClass: "text-amber-200",
+    hex: "#b45309",
+    badgeClass: "bg-amber-50 text-amber-950 border-amber-300",
+    borderClass: "border-amber-300",
+    textClass: "text-amber-900",
     iconSymbol: "◐",
   },
   sensitive: {
     label: "Unhealthy (Sensitive)",
     shortLabel: "Sensitive",
-    hex: "#f97316",
-    badgeClass: "bg-orange-500/15 text-orange-200 border-orange-500/40",
-    borderClass: "border-orange-500/40",
-    textClass: "text-orange-200",
+    hex: "#c2410c",
+    badgeClass: "bg-orange-50 text-orange-950 border-orange-300",
+    borderClass: "border-orange-300",
+    textClass: "text-orange-900",
     iconSymbol: "▲",
   },
   poor: {
     label: "Unhealthy",
     shortLabel: "Unhealthy",
-    hex: "#ef4444",
-    badgeClass: "bg-red-500/15 text-red-200 border-red-500/40",
-    borderClass: "border-red-500/40",
-    textClass: "text-red-200",
+    hex: "#dc2626",
+    badgeClass: "bg-red-50 text-red-900 border-red-300",
+    borderClass: "border-red-300",
+    textClass: "text-red-800",
     iconSymbol: "◆",
   },
   very_poor: {
     label: "Very Unhealthy",
     shortLabel: "Very Poor",
-    hex: "#a855f7",
-    badgeClass: "bg-purple-500/15 text-purple-200 border-purple-500/40",
-    borderClass: "border-purple-500/40",
-    textClass: "text-purple-200",
+    hex: "#7e22ce",
+    badgeClass: "bg-purple-50 text-purple-950 border-purple-300",
+    borderClass: "border-purple-300",
+    textClass: "text-purple-900",
     iconSymbol: "⬢",
   },
   severe: {
     label: "Hazardous",
     shortLabel: "Hazardous",
-    hex: "#f43f5e",
-    badgeClass: "bg-rose-600/20 text-rose-200 border-rose-500/50",
-    borderClass: "border-rose-500/50",
-    textClass: "text-rose-200",
+    hex: "#be123c",
+    badgeClass: "bg-rose-100 text-rose-950 border-rose-400",
+    borderClass: "border-rose-400",
+    textClass: "text-rose-900",
     iconSymbol: "⚠",
   },
   unknown: {
     label: "Unavailable",
     shortLabel: "Unknown",
-    hex: "#64748b",
-    badgeClass: "bg-slate-600/20 text-slate-300 border-slate-500/40",
-    borderClass: "border-slate-500/40",
-    textClass: "text-slate-300",
+    hex: "#765c4d",
+    badgeClass: "bg-brown-50 text-brown-800 border-cream-300",
+    borderClass: "border-cream-300",
+    textClass: "text-brown-700",
     iconSymbol: "○",
   },
 };
@@ -85,27 +85,27 @@ export function getStatusBadgeMeta(status: DataStatus): { label: string; classNa
     case "current":
       return {
         label: "Current",
-        className: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+        className: "bg-emerald-50 text-emerald-900 border-emerald-300",
       };
     case "delayed":
       return {
         label: "Delayed",
-        className: "bg-amber-500/15 text-amber-200 border-amber-400/40",
+        className: "bg-amber-50 text-amber-950 border-amber-300",
       };
     case "stale":
       return {
         label: "Stale",
-        className: "bg-orange-500/15 text-orange-200 border-orange-500/40",
+        className: "bg-orange-50 text-orange-950 border-orange-300",
       };
     case "estimated":
       return {
         label: "Estimated",
-        className: "bg-cyan-500/15 text-cyan-200 border-cyan-500/40",
+        className: "bg-brown-100 text-brown-900 border-brown-300",
       };
     default:
       return {
         label: "Unavailable",
-        className: "bg-slate-600/25 text-slate-300 border-slate-500/40",
+        className: "bg-cream-200 text-brown-800 border-cream-400",
       };
   }
 }

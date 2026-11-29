@@ -46,9 +46,9 @@
   position: fixed;
   inset-block-start: -100%;
   inset-inline-start: 1rem;
-  z-index: 90;
-  background: var(--accent-cyan);
-  color: #04121d;
+  z-index: 150;
+  background: var(--accent-brown);
+  color: #ffffff;
   font-weight: 600;
   padding: 0.625rem 1rem;
   border-radius: 0.5rem;
@@ -80,12 +80,12 @@
 
 /* Post-interaction form validation feedback */
 :is(:user-invalid, .user-invalid-fallback) {
-  border-color: #ef4444 !important;
+  border-color: #dc2626 !important;
 }
 
 .error-msg {
   display: none;
-  color: #fca5a5;
+  color: #b91c1c;
   font-size: 0.875rem;
   margin-block-start: 0.35rem;
 }
@@ -104,15 +104,15 @@ dialog.airaware-dialog {
   padding: 0;
   max-inline-size: min(92dvw, 38rem);
   max-block-size: min(90dvh, 46rem);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 25px 50px -12px rgba(44, 27, 18, 0.25);
 }
 
 dialog.airaware-dialog::backdrop {
-  background: rgba(2, 6, 17, 0.75);
+  background: rgba(44, 27, 18, 0.45);
   backdrop-filter: blur(4px);
 }
 
-/* Responsive table container query stacking */
+/* Responsive table container query stacking — only stack on genuinely narrow containers */
 .watchlist-table-container {
   container-type: inline-size;
   overflow-x: auto;
@@ -125,7 +125,7 @@ dialog.airaware-dialog::backdrop {
   border-spacing: 0;
 }
 
-@container (width < 580px) {
+@container (width < 390px) {
   .watchlist-table thead {
     display: none;
   }
@@ -137,17 +137,17 @@ dialog.airaware-dialog::backdrop {
     display: block;
   }
   .watchlist-table tr {
-    margin-block-end: 0.85rem;
+    margin-block-end: 0.75rem;
     padding: 0.75rem;
     border-radius: 0.75rem;
-    background: rgba(15, 23, 42, 0.65);
+    background: #faf7f2;
     border: 1px solid var(--border-subtle);
   }
   .watchlist-table td {
     display: flex;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-block: 0.3rem;
+    padding-block: 0.25rem;
     border: 0;
   }
   .watchlist-table td[data-label]::before {
@@ -158,23 +158,19 @@ dialog.airaware-dialog::backdrop {
   }
 }
 
-/* Dark Leaflet container adjustments */
+/* Clean warm Leaflet styling */
 .leaflet-container {
-  background: #09111f;
+  background: #f3ece3;
   font-family: inherit;
 }
 
-.leaflet-tile-pane {
-  filter: invert(92%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(80%);
-}
-
 .leaflet-control-attribution {
-  background: rgba(11, 18, 32, 0.85) !important;
-  color: #94a3b8 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #5c4033 !important;
 }
 
 .leaflet-control-attribution a {
-  color: #38bdf8 !important;
+  color: #7c4222 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -191,8 +187,5 @@ dialog.airaware-dialog::backdrop {
 @media (forced-colors: active) {
   .airaware-card {
     border: 1px solid CanvasText;
-  }
-  .leaflet-tile-pane {
-    filter: none;
   }
 }
