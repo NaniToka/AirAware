@@ -1,0 +1,182 @@
+@import "./tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-block-size: 100dvb;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-focus);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* Canonical accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 90;
+  background: var(--accent-cyan);
+  color: #04121d;
+  font-weight: 600;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+.scroll-region {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+@supports not (scrollbar-color: auto) {
+  .scroll-region::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .scroll-region::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .scroll-region::-webkit-scrollbar-track {
+    background: var(--color-scrollbar-track);
+  }
+}
+
+/* Post-interaction form validation feedback */
+:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #ef4444 !important;
+}
+
+.error-msg {
+  display: none;
+  color: #fca5a5;
+  font-size: 0.875rem;
+  margin-block-start: 0.35rem;
+}
+
+:is(:user-invalid, .user-invalid-fallback) + .error-msg,
+:is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+  display: block;
+}
+
+/* Native <dialog> backdrop styling */
+dialog.airaware-dialog {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  padding: 0;
+  max-inline-size: min(92dvw, 38rem);
+  max-block-size: min(90dvh, 46rem);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+dialog.airaware-dialog::backdrop {
+  background: rgba(2, 6, 17, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+/* Responsive table container query stacking */
+.watchlist-table-container {
+  container-type: inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.watchlist-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+@container (width < 580px) {
+  .watchlist-table thead {
+    display: none;
+  }
+  .watchlist-table,
+  .watchlist-table tbody,
+  .watchlist-table tr,
+  .watchlist-table th,
+  .watchlist-table td {
+    display: block;
+  }
+  .watchlist-table tr {
+    margin-block-end: 0.85rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border-subtle);
+  }
+  .watchlist-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.3rem;
+    border: 0;
+  }
+  .watchlist-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+}
+
+/* Dark Leaflet container adjustments */
+.leaflet-container {
+  background: #09111f;
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .airaware-card {
+    border: 1px solid CanvasText;
+  }
+}

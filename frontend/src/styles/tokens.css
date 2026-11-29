@@ -1,0 +1,36 @@
+/* Tiered Design System Tokens for AirAware AI */
+
+:root {
+  color-scheme: dark;
+
+  --surface-canvas: #070b14;
+  --surface-sidebar: #0b1220;
+  --surface-card: #101a2e;
+  --surface-card-elevated: #15233d;
+  --surface-input: #0d1628;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.35);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-emerald: #10b981;
+  --accent-cyan: #22d3ee;
+  --accent-focus: #38bdf8;
+
+  --status-good: #10b981;
+  --status-moderate: #eab308;
+  --status-sensitive: #f97316;
+  --status-poor: #ef4444;
+  --status-very-poor: #a855f7;
+  --status-severe: #f43f5e;
+  --status-unknown: #64748b;
+
+  --color-scrollbar-track: #0b1220;
+  --color-scrollbar-thumb: #334155;
+
+  accent-color: var(--accent-emerald);
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
