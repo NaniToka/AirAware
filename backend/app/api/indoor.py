@@ -1,0 +1,32 @@
+"""Indoor Air Quality Assistant route."""
+
+import asyncio
+
+from fastapi import APIRouter
+
+from app.schemas.lifestyle import IndoorGuidanceRequest, IndoorGuidanceResponse
+from app.services.air_quality import get_air_quality
+from app.services.indoor_guidance import build_indoor_guidance
+from app.services.locations import resolve_location
+from app.services.trends import get_trends
+from app.services.weather import get_weather
+
+router = APIRouter(prefix="/indoor", tags=["indoor"])
+
+
+@router.post("/guidance", response_model=IndoorGuidanceResponse)
+async def get_indoor_guidance(
+    body: IndoorGuidanceRequest,
+) -> IndoorGuidanceResponse:
+    """Evaluate outdoor conditions and household factors to generate indoor guidance."""
+    location = resolve_location(
+        latitude=body.latitude,
+        longitude=body.longitude,
+        location_name=body.location_name,
+    )
+    aq, wx, trends = await asyncio.gather(
+        get_air_quality(location, include_stations=False),
+        get_weather(location),
+        get_trends(location, hours=48),
+    )
+    return build_indoor_guidance(req=body, air_quality=aq, weather=wx, trends=trends)
