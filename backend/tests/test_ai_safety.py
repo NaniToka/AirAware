@@ -112,3 +112,37 @@ async def test_assistant_works_without_gemini_credentials_in_multilingual_mode()
         assert len(docs) >= 1
         assert reply.direct_answer
         assert "185" in reply.environmental_context
+
+
+@pytest.mark.asyncio
+async def test_greetings_and_thanks_return_conversational_mode():
+    aq = _make_aq(aqi=116, status=DataStatus.CURRENT)
+    wx = _make_wx()
+    decision = run_decision_engine(aq, wx, user_context={"persona": "family"})
+
+    reply, docs, _model, _fallback, safety_passed = (
+        await generate_grounded_assistant_reply(
+            user_question="hey hi",
+            language=SupportedLanguage.EN,
+            air_quality=aq,
+            weather=wx,
+            decision=decision,
+            user_context={"persona": "family"},
+        )
+    )
+    assert safety_passed is True
+    assert reply.reply_mode == "conversational"
+    assert docs == []
+    assert "Hey!" in reply.direct_answer
+    assert "116" in reply.direct_answer
+
+    hi_reply, _, _, _, hi_safe = await generate_grounded_assistant_reply(
+        user_question="thanks",
+        language=SupportedLanguage.HI,
+        air_quality=aq,
+        weather=wx,
+        decision=decision,
+        user_context={"persona": "family"},
+    )
+    assert hi_safe is True
+    assert hi_reply.reply_mode == "conversational"
