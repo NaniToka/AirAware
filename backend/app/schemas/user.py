@@ -1,27 +1,46 @@
 """Assistant chat, user preferences, and authentication schemas."""
 
+import re
 from typing import Any, Dict, List, Optional
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.schemas.common import LocationRef, SupportedLanguage
 from app.schemas.decision import DecisionEngineOutput
+
+EMAIL_REGEX = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
 
 class AuthRegisterRequest(BaseModel):
     """Optional account creation request."""
 
-    email: EmailStr
+    email: str = Field(..., min_length=5, max_length=255)
     password: str = Field(..., min_length=8, max_length=128)
     display_name: str = Field(default="Community Member", min_length=1, max_length=120)
     preferred_language: SupportedLanguage = SupportedLanguage.EN
+
+    @field_validator("email")
+    @classmethod
+    def validate_email_format(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if not EMAIL_REGEX.match(cleaned):
+            raise ValueError("Enter a valid email address.")
+        return cleaned
 
 
 class AuthLoginRequest(BaseModel):
     """Account sign-in request."""
 
-    email: EmailStr
+    email: str = Field(..., min_length=5, max_length=255)
     password: str = Field(..., min_length=1, max_length=128)
+
+    @field_validator("email")
+    @classmethod
+    def validate_email_format(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if not EMAIL_REGEX.match(cleaned):
+            raise ValueError("Enter a valid email address.")
+        return cleaned
 
 
 class AuthSessionResponse(BaseModel):
