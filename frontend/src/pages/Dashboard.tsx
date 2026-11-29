@@ -85,18 +85,18 @@ export function Dashboard({
       </div>
 
       {/* Top Hero Grid: Map + Live AQI + Weather */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="xl:col-span-5">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 xl:items-stretch">
+        <div className="md:col-span-2 xl:col-span-4">
           <LocationLeafletMap
             location={location}
             airQuality={airQuality}
-            heightClass="h-[340px]"
+            heightClass="min-h-[300px]"
           />
         </div>
         <div className="xl:col-span-4">
           <AqiGaugeCard data={airQuality} loading={loading} />
         </div>
-        <div className="xl:col-span-3">
+        <div className="xl:col-span-4">
           <WeatherCard weather={weather} />
         </div>
       </div>

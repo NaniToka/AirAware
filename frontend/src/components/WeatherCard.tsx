@@ -17,69 +17,73 @@ export function WeatherCard({ weather }: WeatherCardProps) {
       : "bg-slate-700/40 text-slate-300 border-slate-600";
 
   return (
-    <section className="airaware-card rounded-2xl border border-slate-800/90 bg-[#101a2e] p-5">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
-            Weather &amp; Winter Smog Risk
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-400">
-            {weather?.weather_condition ?? "Loading weather"}
-          </p>
-        </div>
-        <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${riskBadge}`}>
-          Stagnation: {risk.toUpperCase()}
-        </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Thermometer className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-            <span>Temperature</span>
+    <section className="airaware-card h-full flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#101a2e] p-5">
+      <div>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+              Weather &amp; Winter Smog Risk
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-400">
+              {weather?.weather_condition ?? "Loading weather"}
+            </p>
           </div>
-          <p className="mt-1 font-mono text-xl font-semibold text-slate-100">
-            {weather?.temperature_c !== null && weather?.temperature_c !== undefined
-              ? `${weather.temperature_c} °C`
-              : "—"}
-          </p>
+          <span
+            className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${riskBadge}`}
+          >
+            Stagnation: {risk.toUpperCase()}
+          </span>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Wind className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
-            <span>Wind Speed</span>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Thermometer className="h-3.5 w-3.5 shrink-0 text-cyan-300" aria-hidden="true" />
+              <span className="truncate">Temperature</span>
+            </div>
+            <p className="mt-1 whitespace-nowrap font-mono text-lg font-semibold text-slate-100">
+              {weather?.temperature_c !== null && weather?.temperature_c !== undefined
+                ? `${weather.temperature_c} °C`
+                : "—"}
+            </p>
           </div>
-          <p className="mt-1 font-mono text-xl font-semibold text-slate-100">
-            {weather?.wind_speed_kmh !== null && weather?.wind_speed_kmh !== undefined
-              ? `${weather.wind_speed_kmh} km/h`
-              : "—"}
-          </p>
-        </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Droplets className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
-            <span>Humidity</span>
+          <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Wind className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
+              <span className="truncate">Wind Speed</span>
+            </div>
+            <p className="mt-1 whitespace-nowrap font-mono text-lg font-semibold text-slate-100">
+              {weather?.wind_speed_kmh !== null && weather?.wind_speed_kmh !== undefined
+                ? `${weather.wind_speed_kmh} km/h`
+                : "—"}
+            </p>
           </div>
-          <p className="mt-1 font-mono text-xl font-semibold text-slate-100">
-            {weather?.humidity_percent !== null && weather?.humidity_percent !== undefined
-              ? `${weather.humidity_percent}%`
-              : "—"}
-          </p>
-        </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Gauge className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
-            <span>Pressure</span>
+          <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Droplets className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+              <span className="truncate">Humidity</span>
+            </div>
+            <p className="mt-1 whitespace-nowrap font-mono text-lg font-semibold text-slate-100">
+              {weather?.humidity_percent !== null && weather?.humidity_percent !== undefined
+                ? `${weather.humidity_percent}%`
+                : "—"}
+            </p>
           </div>
-          <p className="mt-1 font-mono text-xl font-semibold text-slate-100">
-            {weather?.surface_pressure_hpa !== null &&
-            weather?.surface_pressure_hpa !== undefined
-              ? `${weather.surface_pressure_hpa} hPa`
-              : "—"}
-          </p>
+
+          <div className="rounded-xl border border-slate-800 bg-[#0d1628] p-3">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Gauge className="h-3.5 w-3.5 shrink-0 text-indigo-300" aria-hidden="true" />
+              <span className="truncate">Pressure</span>
+            </div>
+            <p className="mt-1 whitespace-nowrap font-mono text-lg font-semibold text-slate-100">
+              {weather?.surface_pressure_hpa !== null &&
+              weather?.surface_pressure_hpa !== undefined
+                ? `${weather.surface_pressure_hpa} hPa`
+                : "—"}
+            </p>
+          </div>
         </div>
       </div>
 
