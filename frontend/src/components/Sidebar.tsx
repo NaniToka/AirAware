@@ -61,18 +61,23 @@ export function Sidebar({
               type="button"
               onClick={() => handleNavClick(id)}
               aria-current={active ? "page" : undefined}
-              className={`w-full min-h-[44px] flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+              className={`w-full min-h-[44px] flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
                 active
-                  ? "bg-brown-600 text-white shadow-sm border border-brown-700"
-                  : "text-brown-800 hover:bg-cream-200 hover:text-brown-950 border border-transparent"
+                  ? "bg-white text-brown-950 font-semibold shadow-md border border-brown-200"
+                  : "text-brown-100 font-medium hover:bg-brown-800 hover:text-white border border-transparent"
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Icon
+                className={`h-4 w-4 shrink-0 ${
+                  active ? "text-brown-700" : "text-brown-200"
+                }`}
+                aria-hidden="true"
+              />
               <span className="truncate">{t.nav[id]}</span>
               {active && (
                 <span
                   aria-hidden="true"
-                  className="ms-auto h-2 w-2 rounded-full bg-cream-100"
+                  className="ms-auto h-2.5 w-2.5 rounded-full bg-brown-600"
                 />
               )}
             </button>
@@ -85,13 +90,13 @@ export function Sidebar({
   return (
     <>
       {/* Mobile top bar toggle */}
-      <div className="lg:hidden flex items-center justify-between border-b border-cream-300 bg-white px-4 py-3">
+      <div className="lg:hidden flex items-center justify-between border-b border-brown-800 bg-brown-900 px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brown-100 border border-brown-300 text-brown-700">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brown-50 border border-brown-200 text-brown-800">
             <Wind className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <span className="text-base font-bold tracking-tight text-brown-900">
+            <span className="text-base font-bold tracking-tight text-white">
               AirAware AI
             </span>
           </div>
@@ -102,7 +107,7 @@ export function Sidebar({
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-cream-300 text-brown-800 hover:bg-cream-200"
+          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-brown-700 bg-brown-800 text-brown-50 hover:bg-brown-700"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -116,23 +121,23 @@ export function Sidebar({
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden border-b border-cream-300 bg-white px-4 py-3"
+          className="lg:hidden border-b border-brown-800 bg-brown-900 px-4 py-3 text-white"
         >
           <nav aria-label="Mobile Primary">{navList}</nav>
         </div>
       )}
 
       {/* Desktop persistent left rail */}
-      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-e border-cream-300 bg-white p-4">
-        <div className="flex items-center gap-3 px-2 pb-5 pt-1 border-b border-cream-300">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brown-600 text-white shadow-sm">
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col border-e border-brown-800 bg-brown-900 p-4 text-white shadow-lg">
+        <div className="flex items-center gap-3 px-2 pb-5 pt-1 border-b border-brown-800">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brown-50 text-brown-800 shadow-sm border border-brown-200">
             <Wind className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-base font-bold tracking-tight text-brown-900">
+            <p className="text-base font-bold tracking-tight text-white">
               AirAware AI
             </p>
-            <p className="text-xs font-medium text-brown-600 truncate">
+            <p className="text-xs font-medium text-brown-200 truncate">
               Environmental Intel
             </p>
           </div>
@@ -142,8 +147,8 @@ export function Sidebar({
           {navList}
         </nav>
 
-        <div className="mt-4 rounded-xl border border-cream-300 bg-cream-100 p-3.5 text-xs text-brown-700">
-          <p className="font-semibold text-brown-900">Hybrid Grounded AI</p>
+        <div className="mt-4 rounded-xl border border-brown-700 bg-brown-950 p-3.5 text-xs text-brown-200">
+          <p className="font-semibold text-white">Hybrid Grounded AI</p>
           <p className="mt-1 leading-relaxed">
             Rules decide. Live data supports. GenAI explains transparently.
           </p>
