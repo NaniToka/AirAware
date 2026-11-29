@@ -40,7 +40,15 @@ cp .env.example .env
 
 Add `GEMINI_API_KEY` to `.env` if you want live Gemini generation (the app works out-of-the-box in deterministic fallback mode without credentials).
 
-### 2. Run Backend (FastAPI)
+### 2. Run Both Backend & Frontend Together (Recommended)
+
+```bash
+./scripts/dev.sh
+```
+
+Or run them in two separate terminals:
+
+#### Terminal 1 — Backend (FastAPI on port 8000)
 
 ```bash
 cd backend
@@ -48,7 +56,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 3. Run Frontend (React + Vite)
+#### Terminal 2 — Frontend (React + Vite on port 5173)
 
 ```bash
 cd frontend
@@ -56,7 +64,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api` and `/health` to `http://127.0.0.1:8000`.
+Open `http://localhost:5173`. Vite proxies `/api` and `/health` to `http://127.0.0.1:8000` (so the backend must be running).
 
 ## Deploying on Render (Unified Web Service + PostgreSQL)
 
