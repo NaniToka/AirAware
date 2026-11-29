@@ -13,6 +13,7 @@ from app.api import assistant, auth, environment, impact, indoor, planner, prefe
 from app.core.config import get_settings
 from app.core.database import init_db
 from app.core.exceptions import register_exception_handlers
+from app.core.http_client import close_shared_http_client
 from app.core.logging import configure_logging
 from app.core.middleware import SecurityAndRateLimitMiddleware
 
@@ -21,12 +22,15 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize logging and database tables cleanly at startup."""
+    """Initialize resources at startup and close shared HTTP pools on shutdown."""
     settings = get_settings()
     configure_logging("DEBUG" if settings.debug else "INFO")
     init_db()
     logger.info("%s initialized (env=%s)", settings.app_name, settings.app_env)
-    yield
+    try:
+        yield
+    finally:
+        await close_shared_http_client()
 
 
 def create_app() -> FastAPI:
@@ -42,7 +46,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_credentials=True,
+        allow_credentials=("*" not in settings.cors_origins),
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "X-Session-Token", "X-Request-ID"],
     )

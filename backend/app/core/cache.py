@@ -1,10 +1,11 @@
-"""TTL caching layer supporting in-memory storage and optional Redis backend."""
+"""Bounded TTL/LRU caching layer supporting in-memory storage and optional Redis backend."""
 
 import json
 import logging
 import threading
 import time
-from typing import Any, Dict, Optional, Tuple
+from collections import OrderedDict
+from typing import Any, Optional, Tuple
 
 from app.core.config import get_settings
 
@@ -12,10 +13,11 @@ logger = logging.getLogger(__name__)
 
 
 class HybridTTLCache:
-    """Cache JSON-serializable payloads with automatic expiration."""
+    """Cache JSON-serializable payloads with bounded LRU memory eviction and stale fallback."""
 
-    def __init__(self) -> None:
-        self._memory: Dict[str, Tuple[float, str]] = {}
+    def __init__(self, max_entries: int = 512) -> None:
+        self.max_entries = max(32, max_entries)
+        self._memory: "OrderedDict[str, Tuple[float, str]]" = OrderedDict()
         self._lock = threading.Lock()
         self._redis = None
         self._redis_checked = False
@@ -44,6 +46,13 @@ class HybridTTLCache:
             self._redis = None
         return self._redis
 
+    def _prune_locked(self, now: float) -> None:
+        expired_keys = [k for k, (exp, _) in self._memory.items() if now >= exp]
+        for k in expired_keys:
+            del self._memory[k]
+        while len(self._memory) > self.max_entries:
+            self._memory.popitem(last=False)
+
     def get(self, key: str) -> Optional[Any]:
         """Return cached object if present and unexpired, else None."""
         redis_client = self._get_redis()
@@ -64,18 +73,26 @@ class HybridTTLCache:
             if now >= expires_at:
                 del self._memory[key]
                 return None
+            self._memory.move_to_end(key)
             return json.loads(raw_json)
 
     def get_stale(self, key: str) -> Optional[Any]:
-        """Return last known in-memory cached value even if expired (for degraded fallback)."""
+        """Return last known unexpired stale backup payload for degraded upstream fallback."""
+        stale_key = f"stale:{key}"
+        now = time.monotonic()
         with self._lock:
-            entry = self._memory.get(f"stale:{key}")
+            entry = self._memory.get(stale_key)
             if not entry:
                 return None
-            return json.loads(entry[1])
+            expires_at, raw_json = entry
+            if now >= expires_at:
+                del self._memory[stale_key]
+                return None
+            self._memory.move_to_end(stale_key)
+            return json.loads(raw_json)
 
     def set(self, key: str, value: Any, ttl_seconds: Optional[int] = None) -> None:
-        """Store JSON-serializable payload with fresh TTL plus stale backup."""
+        """Store JSON-serializable payload with fresh TTL plus bounded stale backup."""
         settings = get_settings()
         ttl = ttl_seconds if ttl_seconds is not None else settings.cache_ttl_seconds
         serialized = json.dumps(value, default=str)
@@ -90,7 +107,11 @@ class HybridTTLCache:
         now = time.monotonic()
         with self._lock:
             self._memory[key] = (now + ttl, serialized)
-            self._memory[f"stale:{key}"] = (now + max(ttl * 24, 86400), serialized)
+            self._memory.move_to_end(key)
+            stale_key = f"stale:{key}"
+            self._memory[stale_key] = (now + max(ttl * 24, 86400), serialized)
+            self._memory.move_to_end(stale_key)
+            self._prune_locked(now)
 
     def clear(self) -> None:
         """Clear in-memory cache entries."""
