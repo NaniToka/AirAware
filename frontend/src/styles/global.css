@@ -104,11 +104,11 @@ dialog.airaware-dialog {
   padding: 0;
   max-inline-size: min(92dvw, 38rem);
   max-block-size: min(90dvh, 46rem);
-  box-shadow: 0 25px 50px -12px rgba(44, 27, 18, 0.25);
+  box-shadow: 0 25px 50px -12px rgba(36, 17, 8, 0.28);
 }
 
 dialog.airaware-dialog::backdrop {
-  background: rgba(44, 27, 18, 0.45);
+  background: rgba(36, 17, 8, 0.5);
   backdrop-filter: blur(4px);
 }
 
@@ -140,7 +140,7 @@ dialog.airaware-dialog::backdrop {
     margin-block-end: 0.75rem;
     padding: 0.75rem;
     border-radius: 0.75rem;
-    background: #faf7f2;
+    background: #f4ece2;
     border: 1px solid var(--border-subtle);
   }
   .watchlist-table td {
@@ -160,18 +160,80 @@ dialog.airaware-dialog::backdrop {
 
 /* Clean warm Leaflet styling */
 .leaflet-container {
-  background: #f3ece3;
+  background: #ebe0d2;
   font-family: inherit;
 }
 
 .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.9) !important;
-  color: #5c4033 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #4e2e1d !important;
 }
 
 .leaflet-control-attribution a {
-  color: #7c4222 !important;
+  color: #6b3519 !important;
 }
+
+/*
+ * Explicit White & Brown utilities so HMR / cached Tailwind dev servers apply every
+ * palette token live without waiting for a vite.config/tailwind.config restart.
+ */
+.bg-cream-50 { background-color: #ffffff; }
+.bg-cream-100 { background-color: #f4ece2; }
+.bg-cream-200 { background-color: #ebe0d2; }
+
+.bg-brown-50 { background-color: #fbf6f0; }
+.bg-brown-100 { background-color: #f3e5d7; }
+.bg-brown-100\/80 { background-color: rgb(243 229 215 / 0.8); }
+.bg-brown-600 { background-color: #6b3519; }
+.bg-brown-700 { background-color: #542811; }
+.bg-brown-800 { background-color: #462210; }
+.bg-brown-900 { background-color: #3b1f11; }
+.bg-brown-950 { background-color: #241108; }
+
+.to-cream-200 {
+  --tw-gradient-to: #ebe0d2 var(--tw-gradient-to-position, );
+}
+
+.text-brown-50 { color: #fbf6f0; }
+.text-brown-100 { color: #f3e5d7; }
+.text-brown-200 { color: #e4cbb4; }
+.text-brown-300 { color: #cca888; }
+.text-brown-400 { color: #a97955; }
+.text-brown-500 { color: #88512f; }
+.text-brown-600 { color: #6b3519; }
+.text-brown-700 { color: #542811; }
+.text-brown-800 { color: #462210; }
+.text-brown-900 { color: #3b1f11; }
+.text-brown-950 { color: #241108; }
+
+.placeholder\:text-brown-400::placeholder { color: #a97955; }
+
+.border-cream-300 { border-color: #d9c5b0; }
+.border-cream-400 { border-color: #c4a98e; }
+.border-brown-200 { border-color: #e4cbb4; }
+.border-brown-300 { border-color: #cca888; }
+.border-brown-600 { border-color: #6b3519; }
+.border-brown-700 { border-color: #542811; }
+.border-brown-800 { border-color: #462210; }
+
+.divide-cream-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #ebe0d2;
+}
+
+.hover\:bg-cream-50:hover { background-color: #ffffff; }
+.hover\:bg-cream-100:hover { background-color: #f4ece2; }
+.hover\:bg-cream-200:hover { background-color: #ebe0d2; }
+.hover\:bg-brown-50:hover { background-color: #fbf6f0; }
+.hover\:bg-brown-100:hover { background-color: #f3e5d7; }
+.hover\:bg-brown-700:hover { background-color: #542811; }
+.hover\:bg-brown-800:hover { background-color: #462210; }
+
+.hover\:border-brown-400:hover { border-color: #a97955; }
+.hover\:border-brown-500:hover { border-color: #88512f; }
+
+.hover\:text-brown-600:hover { color: #6b3519; }
+.hover\:text-brown-900:hover { color: #3b1f11; }
+.hover\:text-brown-950:hover { color: #241108; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

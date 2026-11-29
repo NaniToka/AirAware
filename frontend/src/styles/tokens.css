@@ -1,25 +1,25 @@
-/* White & Warm Brown Editorial Design Tokens for AirAware AI */
+/* White & Rich Warm Brown Editorial Design Tokens for AirAware AI */
 
 :root {
   color-scheme: light;
 
-  --surface-canvas: #faf7f2;
-  --surface-sidebar: #ffffff;
+  --surface-canvas: #f4ece2;
+  --surface-sidebar: #3b1f11;
   --surface-card: #ffffff;
-  --surface-card-elevated: #f5efe7;
-  --surface-input: #ffffff;
+  --surface-card-elevated: #f3e5d7;
+  --surface-input: #faf5ef;
 
-  --border-subtle: #e6dacb;
-  --border-strong: #c8b29b;
+  --border-subtle: #d9c5b0;
+  --border-strong: #c4a98e;
 
-  --text-primary: #2c1b12;
-  --text-secondary: #5c4033;
-  --text-muted: #765c4d;
+  --text-primary: #241108;
+  --text-secondary: #4e2e1d;
+  --text-muted: #75513d;
 
-  --accent-brown: #7c4222;
-  --accent-brown-hover: #633219;
-  --accent-caramel: #a65d2e;
-  --accent-focus: #633219;
+  --accent-brown: #6b3519;
+  --accent-brown-hover: #542811;
+  --accent-caramel: #93532c;
+  --accent-focus: #542811;
 
   --status-good: #059669;
   --status-moderate: #b45309;
@@ -27,11 +27,9 @@
   --status-poor: #dc2626;
   --status-very-poor: #7e22ce;
   --status-severe: #be123c;
-  --status-unknown: #6b5a4e;
+  --status-unknown: #75513d;
 
-  --color-scrollbar-track: #f3ece3;
-  --color-scrollbar-thumb: #bfa893;
-
-  accent-color: var(--accent-brown);
+  --color-scrollbar-track: #ebe0d2;
+  --color-scrollbar-thumb: #a97955;
   scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
 }
