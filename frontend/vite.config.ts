@@ -6,10 +6,23 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          charts: ["recharts"],
-          maps: ["leaflet"],
-          motion: ["framer-motion"],
+        manualChunks(id) {
+          if (id.includes("node_modules/leaflet")) {
+            return "maps";
+          }
+          if (id.includes("node_modules/framer-motion")) {
+            return "motion";
+          }
+          if (id.includes("node_modules/d3-") || id.includes("node_modules/victory-vendor")) {
+            return "charts-d3";
+          }
+          if (id.includes("node_modules/recharts")) {
+            return "charts-recharts";
+          }
+          if (id.includes("node_modules/react")) {
+            return "react-vendor";
+          }
+          return undefined;
         },
       },
     },

@@ -44,6 +44,14 @@ export function OnboardingDialog({
   }, []);
 
   useEffect(() => {
+    if (open) {
+      setLanguage(initialLanguage);
+      setPersona(initialPersona);
+      setSelectedLoc(initialLocation);
+    }
+  }, [open, initialLanguage, initialPersona, initialLocation]);
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && !dialog.open) {
@@ -67,9 +75,9 @@ export function OnboardingDialog({
               <Wind className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h1 id={titleId} className="text-xl font-bold text-brown-900">
+              <h2 id={titleId} className="text-xl font-bold text-brown-900">
                 Welcome to AirAware AI
-              </h1>
+              </h2>
               <p className="text-sm text-brown-600">
                 Understand the air. Make smarter choices. Breathe better.
               </p>

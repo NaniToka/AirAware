@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Save, UserCheck } from "lucide-react";
 import { api, setStoredToken } from "../services/api";
 import type {
@@ -24,6 +24,10 @@ export function SettingsPage({
 }: SettingsPageProps) {
   const [formState, setFormState] = useState<UserPreferencesPayload>(preferences);
   const [savedFlag, setSavedFlag] = useState(false);
+
+  useEffect(() => {
+    setFormState(preferences);
+  }, [preferences]);
 
   // Optional account upgrade/login state (never required to use AirAware)
   const [authMode, setAuthMode] = useState<"register" | "login">("register");

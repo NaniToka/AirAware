@@ -252,7 +252,7 @@ export function EnvironmentalImpactPage({
                         color: "#2c1b12",
                         boxShadow: "0 4px 12px rgba(44, 27, 18, 0.08)",
                       }}
-                      formatter={(val: any) => [`${val} kg CO₂e / week`, "Estimated"]}
+                      formatter={(val) => [`${val ?? "—"} kg CO₂e / week`, "Estimated"]}
                     />
                     <Bar dataKey="weeklyKg" radius={[8, 8, 0, 0]}>
                       {chartData.map((entry) => (

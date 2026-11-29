@@ -71,8 +71,14 @@ async function requestJson<T>(
     }
   }
 
-  const deadline = AbortSignal.timeout(options.timeoutMs ?? 15000);
-  const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
+  const deadline =
+    typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(options.timeoutMs ?? 15000)
+      : undefined;
+  const signal =
+    options.signal && deadline && typeof AbortSignal.any === "function"
+      ? AbortSignal.any([options.signal, deadline])
+      : options.signal ?? deadline;
 
   const headers: Record<string, string> = {
     Accept: "application/json",
@@ -157,12 +163,15 @@ export const api = {
       body: payload,
     }),
 
-  getAirQuality: (loc: {
-    latitude: number;
-    longitude: number;
-    location_name?: string;
-    include_stations?: boolean;
-  }) =>
+  getAirQuality: (
+    loc: {
+      latitude: number;
+      longitude: number;
+      location_name?: string;
+      include_stations?: boolean;
+    },
+    signal?: AbortSignal
+  ) =>
     requestJson<AirQualityResponse>("/air-quality", {
       query: {
         latitude: loc.latitude,
@@ -170,18 +179,26 @@ export const api = {
         location_name: loc.location_name,
         include_stations: loc.include_stations ?? true,
       },
+      signal,
     }),
 
-  getWeather: (loc: { latitude: number; longitude: number; location_name?: string }) =>
+  getWeather: (
+    loc: { latitude: number; longitude: number; location_name?: string },
+    signal?: AbortSignal
+  ) =>
     requestJson<WeatherResponse>("/weather", {
       query: {
         latitude: loc.latitude,
         longitude: loc.longitude,
         location_name: loc.location_name,
       },
+      signal,
     }),
 
-  getTrends: (loc: { latitude: number; longitude: number; location_name?: string; hours?: number }) =>
+  getTrends: (
+    loc: { latitude: number; longitude: number; location_name?: string; hours?: number },
+    signal?: AbortSignal
+  ) =>
     requestJson<TrendsResponse>("/trends", {
       query: {
         latitude: loc.latitude,
@@ -189,15 +206,20 @@ export const api = {
         location_name: loc.location_name,
         hours: loc.hours ?? 48,
       },
+      signal,
     }),
 
-  evaluateDecision: (loc: { latitude: number; longitude: number; location_name?: string }) =>
+  evaluateDecision: (
+    loc: { latitude: number; longitude: number; location_name?: string },
+    signal?: AbortSignal
+  ) =>
     requestJson<DecisionEngineOutput>("/decision-evaluate", {
       query: {
         latitude: loc.latitude,
         longitude: loc.longitude,
         location_name: loc.location_name,
       },
+      signal,
     }),
 
   searchLocations: (q: string, limit = 8) =>
@@ -205,9 +227,10 @@ export const api = {
       query: { q, limit },
     }),
 
-  compareLocations: (cities?: string[]) =>
+  compareLocations: (cities?: string[], signal?: AbortSignal) =>
     requestJson<CityComparisonItem[]>("/locations/compare", {
       query: { cities: cities?.join(",") },
+      signal,
     }),
 
   generatePlan: (payload: {

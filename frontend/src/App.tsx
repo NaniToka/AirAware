@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { LiveAnnouncer } from "./components/LiveAnnouncer";
 import { OnboardingDialog } from "./components/OnboardingDialog";
@@ -6,16 +6,37 @@ import { Sidebar } from "./components/Sidebar";
 import { TopHeader } from "./components/TopHeader";
 import { useAirAwareSession } from "./hooks/useAirAwareSession";
 import { useEnvironmentData } from "./hooks/useEnvironmentData";
-import { AirQualityPage } from "./pages/AirQuality";
-import { AssistantPage } from "./pages/Assistant";
-import { DailyPlannerPage } from "./pages/DailyPlanner";
 import { Dashboard } from "./pages/Dashboard";
-import { EnvironmentalImpactPage } from "./pages/EnvironmentalImpact";
-import { IndoorAirPage } from "./pages/IndoorAir";
-import { LocationMapPage } from "./pages/LocationMap";
-import { SettingsPage } from "./pages/Settings";
-import { SustainableLivingPage } from "./pages/SustainableLiving";
 import type { NavSection, SupportedLanguage } from "./types/api";
+
+const AirQualityPage = lazy(() =>
+  import("./pages/AirQuality").then((m) => ({ default: m.AirQualityPage }))
+);
+const AssistantPage = lazy(() =>
+  import("./pages/Assistant").then((m) => ({ default: m.AssistantPage }))
+);
+const DailyPlannerPage = lazy(() =>
+  import("./pages/DailyPlanner").then((m) => ({ default: m.DailyPlannerPage }))
+);
+const EnvironmentalImpactPage = lazy(() =>
+  import("./pages/EnvironmentalImpact").then((m) => ({
+    default: m.EnvironmentalImpactPage,
+  }))
+);
+const IndoorAirPage = lazy(() =>
+  import("./pages/IndoorAir").then((m) => ({ default: m.IndoorAirPage }))
+);
+const LocationMapPage = lazy(() =>
+  import("./pages/LocationMap").then((m) => ({ default: m.LocationMapPage }))
+);
+const SettingsPage = lazy(() =>
+  import("./pages/Settings").then((m) => ({ default: m.SettingsPage }))
+);
+const SustainableLivingPage = lazy(() =>
+  import("./pages/SustainableLiving").then((m) => ({
+    default: m.SustainableLivingPage,
+  }))
+);
 
 const ONBOARDING_KEY = "airaware_onboarded_v1";
 
@@ -89,6 +110,15 @@ export function App() {
     setOnboardingOpen(false);
   };
 
+  const sectionFallback = (
+    <div
+      role="status"
+      className="rounded-2xl border border-cream-300 bg-white p-6 text-sm font-medium text-brown-700 shadow-sm"
+    >
+      Loading AirAware view...
+    </div>
+  );
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100dvb] flex flex-col lg:flex-row bg-cream-100 text-brown-900">
@@ -141,73 +171,75 @@ export function App() {
               />
             )}
 
-            {section === "air-quality" && (
-              <AirQualityPage
-                airQuality={airQuality}
-                trends={trends}
-                loading={loading}
-                onExplainPollutant={(q) => handleNavigate("assistant", q)}
-              />
-            )}
+            <Suspense fallback={sectionFallback}>
+              {section === "air-quality" && (
+                <AirQualityPage
+                  airQuality={airQuality}
+                  trends={trends}
+                  loading={loading}
+                  onExplainPollutant={(q) => handleNavigate("assistant", q)}
+                />
+              )}
 
-            {section === "location-map" && (
-              <LocationMapPage
-                location={preferences.preferred_location}
-                airQuality={airQuality}
-                watchlist={watchlist}
-                onSelectLocation={(loc) => void selectLocation(loc)}
-                onAnnounce={setAnnouncement}
-              />
-            )}
+              {section === "location-map" && (
+                <LocationMapPage
+                  location={preferences.preferred_location}
+                  airQuality={airQuality}
+                  watchlist={watchlist}
+                  onSelectLocation={(loc) => void selectLocation(loc)}
+                  onAnnounce={setAnnouncement}
+                />
+              )}
 
-            {section === "daily-planner" && (
-              <DailyPlannerPage
-                location={preferences.preferred_location}
-                preferences={preferences}
-                language={preferences.preferred_language}
-                onAnnounce={setAnnouncement}
-              />
-            )}
+              {section === "daily-planner" && (
+                <DailyPlannerPage
+                  location={preferences.preferred_location}
+                  preferences={preferences}
+                  language={preferences.preferred_language}
+                  onAnnounce={setAnnouncement}
+                />
+              )}
 
-            {section === "indoor-air" && (
-              <IndoorAirPage
-                location={preferences.preferred_location}
-                preferences={preferences}
-                language={preferences.preferred_language}
-                onAnnounce={setAnnouncement}
-              />
-            )}
+              {section === "indoor-air" && (
+                <IndoorAirPage
+                  location={preferences.preferred_location}
+                  preferences={preferences}
+                  language={preferences.preferred_language}
+                  onAnnounce={setAnnouncement}
+                />
+              )}
 
-            {section === "sustainable-living" && (
-              <SustainableLivingPage onNavigate={handleNavigate} />
-            )}
+              {section === "sustainable-living" && (
+                <SustainableLivingPage onNavigate={handleNavigate} />
+              )}
 
-            {section === "environmental-impact" && (
-              <EnvironmentalImpactPage
-                language={preferences.preferred_language}
-                onAnnounce={setAnnouncement}
-              />
-            )}
+              {section === "environmental-impact" && (
+                <EnvironmentalImpactPage
+                  language={preferences.preferred_language}
+                  onAnnounce={setAnnouncement}
+                />
+              )}
 
-            {section === "assistant" && (
-              <AssistantPage
-                location={preferences.preferred_location}
-                language={preferences.preferred_language}
-                initialPrompt={queuedPrompt}
-                onConsumeInitialPrompt={() => setQueuedPrompt(undefined)}
-                onAnnounce={setAnnouncement}
-              />
-            )}
+              {section === "assistant" && (
+                <AssistantPage
+                  location={preferences.preferred_location}
+                  language={preferences.preferred_language}
+                  initialPrompt={queuedPrompt}
+                  onConsumeInitialPrompt={() => setQueuedPrompt(undefined)}
+                  onAnnounce={setAnnouncement}
+                />
+              )}
 
-            {section === "settings" && (
-              <SettingsPage
-                session={session}
-                preferences={preferences}
-                onSavePreferences={savePreferences}
-                onRefreshSession={refreshSession}
-                onAnnounce={setAnnouncement}
-              />
-            )}
+              {section === "settings" && (
+                <SettingsPage
+                  session={session}
+                  preferences={preferences}
+                  onSavePreferences={savePreferences}
+                  onRefreshSession={refreshSession}
+                  onAnnounce={setAnnouncement}
+                />
+              )}
+            </Suspense>
           </main>
 
           <footer className="border-t border-cream-300 bg-white px-6 py-3 text-xs text-brown-700 flex flex-wrap items-center justify-between gap-2">

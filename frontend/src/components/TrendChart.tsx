@@ -103,7 +103,7 @@ export function TrendChart({ trends }: TrendChartProps) {
                   fontSize: "12px",
                   boxShadow: "0 10px 25px rgba(44,27,18,0.12)",
                 }}
-                formatter={(val: any) => [`${val ?? "—"} ${cfg.unit}`, cfg.label]}
+                formatter={(val) => [`${val ?? "—"} ${cfg.unit}`, cfg.label]}
                 labelFormatter={(_l, payload) => payload?.[0]?.payload?.label ?? ""}
               />
               <Area
