@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Compass, Globe2, RefreshCw, Search, SlidersHorizontal } from "lucide-react";
 import { api } from "../services/api";
 import type { LocationRef, SupportedLanguage } from "../types/api";
@@ -30,6 +30,27 @@ export function TopHeader({
   const [results, setResults] = useState<LocationRef[]>([]);
   const [searching, setSearching] = useState(false);
   const [geoPending, setGeoPending] = useState(false);
+  const searchBoxRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (results.length === 0) return;
+    const handlePointerDown = (evt: PointerEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(evt.target as Node)) {
+        setResults([]);
+      }
+    };
+    const handleKeyDown = (evt: KeyboardEvent) => {
+      if (evt.key === "Escape") {
+        setResults([]);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [results.length]);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,7 +96,7 @@ export function TopHeader({
   };
 
   return (
-    <header className="border-b border-slate-800/80 bg-[#090f1d]/90 backdrop-blur px-4 py-3 sm:px-6">
+    <header className="relative z-[100] border-b border-slate-800/80 bg-[#090f1d]/95 backdrop-blur px-4 py-3 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-cyan-300/90">
@@ -92,7 +113,7 @@ export function TopHeader({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <search className="relative">
+          <search ref={searchBoxRef} className="relative">
             <form onSubmit={handleSearch} className="flex items-center gap-1.5">
               <label htmlFor="header-city-search" className="visually-hidden">
                 {t.searchPlaceholder}
@@ -107,7 +128,7 @@ export function TopHeader({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t.searchPlaceholder}
+                  placeholder="Search city..."
                   className="min-h-[44px] w-48 sm:w-64 rounded-xl border border-slate-700/80 bg-[#0d1628] ps-9 pe-3 text-sm text-slate-100 placeholder:text-slate-400"
                 />
               </div>
@@ -123,7 +144,7 @@ export function TopHeader({
             {results.length > 0 && (
               <ul
                 aria-label="Search results"
-                className="absolute z-40 mt-2 w-72 rounded-xl border border-slate-700 bg-[#101a2e] p-1.5 shadow-2xl"
+                className="scroll-region absolute end-0 z-[120] mt-2 max-h-72 w-72 rounded-xl border border-slate-600/80 bg-[#0f192d] p-1.5 shadow-2xl ring-1 ring-black/40"
               >
                 {results.map((item) => (
                   <li key={item.id}>
