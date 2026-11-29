@@ -1,5 +1,6 @@
 """Assistant chat, user preferences, and authentication schemas."""
 
+import json
 import re
 from typing import Any, Dict, List, Optional
 
@@ -9,6 +10,17 @@ from app.schemas.common import LocationRef, SupportedLanguage
 from app.schemas.decision import DecisionEngineOutput
 
 EMAIL_REGEX = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+SLUG_REGEX = re.compile(r"^[a-z0-9_-]{1,40}$")
+
+
+def _validate_bounded_context_dict(value: Dict[str, Any]) -> Dict[str, Any]:
+    """Ensure preference context JSON objects stay compact and bounded in key count."""
+    if len(value) > 20:
+        raise ValueError("Preference section exceeds maximum allowed key count (20).")
+    encoded = json.dumps(value, default=str)
+    if len(encoded) > 4096:
+        raise ValueError("Preference section exceeds maximum allowed payload size.")
+    return value
 
 
 class AuthRegisterRequest(BaseModel):
@@ -98,6 +110,24 @@ class UserPreferencesPayload(BaseModel):
         default_factory=lambda: {"simple_language": True, "high_contrast_charts": False}
     )
 
+    @field_validator("persona", "commute_mode")
+    @classmethod
+    def validate_slug(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if not SLUG_REGEX.match(cleaned):
+            raise ValueError("Invalid identifier slug format.")
+        return cleaned
+
+    @field_validator(
+        "work_schedule",
+        "activity_preferences",
+        "indoor_resources",
+        "accessibility_preferences",
+    )
+    @classmethod
+    def validate_context_bounds(cls, value: Dict[str, Any]) -> Dict[str, Any]:
+        return _validate_bounded_context_dict(value)
+
 
 class AssistantChatRequest(BaseModel):
     """Context-aware conversational request to AirAware AI."""
@@ -139,7 +169,7 @@ class StructuredAssistantReply(BaseModel):
 
 
 class AssistantChatResponse(BaseModel):
-    """Full conversational turn response with trace and source citations."""
+    """Full conversational response returned by /api/v1/assistant/chat."""
 
     session_id: str
     message_id: str
@@ -149,6 +179,6 @@ class AssistantChatResponse(BaseModel):
     sources: List[KnowledgeSourceCitation]
     decision_output: DecisionEngineOutput
     model_used: str
-    used_fallback: bool
-    safety_checks_passed: bool
+    used_fallback: bool = False
+    safety_checks_passed: bool = True
     created_at: str

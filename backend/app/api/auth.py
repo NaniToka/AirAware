@@ -17,6 +17,9 @@ from app.schemas.user import (
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
+# Pre-computed dummy scrypt hash used to equalize password verification timing for unknown emails.
+_DUMMY_PASSWORD_HASH = hash_password("airaware-constant-time-dummy-password")
+
 
 @router.post("/session", response_model=AuthSessionResponse)
 def create_anonymous_session(
@@ -85,9 +88,10 @@ def login_account(
 ) -> AuthSessionResponse:
     """Authenticate an existing account and return a scoped session token."""
     user = db.query(User).filter(User.email == body.email.lower()).first()
-    if user is None or not user.password_hash or not verify_password(
-        body.password, user.password_hash
-    ):
+    if user is None or not user.password_hash:
+        verify_password(body.password, _DUMMY_PASSWORD_HASH)
+        raise UnauthorizedAccessError("Invalid email or password.")
+    if not verify_password(body.password, user.password_hash):
         raise UnauthorizedAccessError("Invalid email or password.")
 
     token = create_session_token(user.id, is_anonymous=False)

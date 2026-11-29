@@ -1,11 +1,17 @@
 """Application settings loaded from environment variables with safe defaults."""
 
+import logging
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import List
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+logger = logging.getLogger(__name__)
+
+_DEFAULT_DEV_SECRET = "airaware-dev-secret-change-in-production"
 
 
 class Settings(BaseSettings):
@@ -21,7 +27,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     debug: bool = False
     secret_key: str = Field(
-        default="airaware-dev-secret-change-in-production",
+        default=_DEFAULT_DEV_SECRET,
         min_length=16,
     )
     allowed_origins: str = (
@@ -62,6 +68,17 @@ class Settings(BaseSettings):
         if value.startswith("postgresql://") and "+psycopg" not in value:
             return value.replace("postgresql://", "postgresql+psycopg://", 1)
         return value
+
+    @model_validator(mode="after")
+    def harden_production_secret(self) -> "Settings":
+        """Replace the placeholder dev secret with a cryptographically random key in production."""
+        if self.is_production and self.secret_key == _DEFAULT_DEV_SECRET:
+            logger.warning(
+                "SECRET_KEY was left at development default in production; "
+                "generating an ephemeral high-entropy secret for this process."
+            )
+            self.secret_key = secrets.token_urlsafe(48)
+        return self
 
     @property
     def cors_origins(self) -> List[str]:

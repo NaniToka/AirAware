@@ -15,6 +15,8 @@ FORBIDDEN_MEDICAL_OR_FALSE_CLAIMS = [
     re.compile(r"\bwill (directly )?reduce (the )?city[- ]wide aqi\b", re.IGNORECASE),
 ]
 
+_VALID_REPLY_MODES = {"conversational", "advisory"}
+
 
 def _extract_claimed_aqi_numbers(text: str) -> List[int]:
     """Extract numeric values immediately tied to 'AQI' claims in AI output."""
@@ -32,6 +34,9 @@ def validate_ai_reply(
 ) -> Tuple[bool, List[str]]:
     """Verify AI output against live measurements and responsible-AI safety rules."""
     violations: List[str] = []
+    if reply.reply_mode not in _VALID_REPLY_MODES:
+        violations.append(f"Unsupported reply_mode: {reply.reply_mode!r}.")
+
     combined = " ".join(
         [
             reply.direct_answer,
@@ -62,5 +67,10 @@ def validate_ai_reply(
 
     if not reply.direct_answer.strip() or not reply.data_limitations.strip():
         violations.append("Structured reply omitted mandatory direct answer or data limitations.")
+
+    if reply.reply_mode == "advisory" and not [
+        item for item in reply.personalized_recommendations if item.strip()
+    ]:
+        violations.append("Advisory reply must include at least one personalized recommendation.")
 
     return len(violations) == 0, violations
