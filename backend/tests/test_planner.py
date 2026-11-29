@@ -2,7 +2,12 @@
 
 from app.schemas.common import AqiCategory, DataStatus, LocationRef
 from app.schemas.decision import DailyPlannerRequest
-from app.schemas.environment import AirQualityResponse, PollutantReading, TrendsResponse, WeatherResponse
+from app.schemas.environment import (
+    AirQualityResponse,
+    PollutantReading,
+    TrendsResponse,
+    WeatherResponse,
+)
 from app.services.planner import generate_daily_plan
 
 
