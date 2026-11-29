@@ -91,20 +91,20 @@ export function LocationLeafletMap({
   }, [location, airQuality]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-[#09111f]">
+    <div className="relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-[#09111f]">
       <div
         ref={containerRef}
-        className={`w-full ${heightClass}`}
+        className={`w-full flex-1 ${heightClass}`}
         role="region"
         aria-label={`Interactive air quality map centered on ${location.name}`}
       />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0b1220] px-4 py-2 text-[11px] text-slate-400">
-        <span>Map markers display Open-Meteo spatial grid AQI nodes around {location.name}.</span>
-        <div className="flex items-center gap-3">
-          <span className="text-emerald-300">● Good (0–50)</span>
-          <span className="text-amber-300">◐ Mod (51–100)</span>
-          <span className="text-orange-300">▲ USG (101–150)</span>
-          <span className="text-red-300">◆ Unhealthy (151+)</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0b1220] px-4 py-2.5 text-[11px] text-slate-400">
+        <span>Open-Meteo spatial grid nodes around {location.name}.</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-emerald-300 whitespace-nowrap">● Good (0–50)</span>
+          <span className="text-amber-300 whitespace-nowrap">◐ Mod (51–100)</span>
+          <span className="text-orange-300 whitespace-nowrap">▲ USG (101–150)</span>
+          <span className="text-red-300 whitespace-nowrap">◆ Unhealthy (151+)</span>
         </div>
       </div>
     </div>
