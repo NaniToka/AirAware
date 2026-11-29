@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Bot, ExternalLink, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { DecisionTracePanel } from "../components/DecisionTracePanel";
 import { api } from "../services/api";
@@ -46,40 +46,53 @@ export function AssistantPage({
   const [selectedLang, setSelectedLang] = useState<SupportedLanguage>(language);
   const formRef = useRef<HTMLFormElement>(null);
 
+  const sessionIdRef = useRef<string | null>(null);
+  const sendingRef = useRef(false);
+
+  useEffect(() => {
+    sessionIdRef.current = sessionId;
+  }, [sessionId]);
+
   useEffect(() => {
     setSelectedLang(language);
   }, [language]);
 
-  const sendMessage = async (textToSend: string) => {
-    const trimmed = textToSend.trim();
-    if (!trimmed || sending) return;
+  const sendMessage = useCallback(
+    async (textToSend: string) => {
+      const trimmed = textToSend.trim();
+      if (!trimmed || sendingRef.current) return;
 
-    const tempId = `user-${Date.now()}`;
-    setTurns((prev) => [...prev, { id: tempId, role: "user", userText: trimmed }]);
-    setInput("");
-    setSending(true);
+      const tempId = `user-${Date.now()}`;
+      setTurns((prev) => [...prev, { id: tempId, role: "user", userText: trimmed }]);
+      setInput("");
+      sendingRef.current = true;
+      setSending(true);
 
-    try {
-      const res = await api.chatAssistant({
-        message: trimmed,
-        session_id: sessionId,
-        latitude: location.latitude,
-        longitude: location.longitude,
-        location_name: location.name,
-        language: selectedLang,
-      });
-      setSessionId(res.session_id);
-      setTurns((prev) => [
-        ...prev,
-        { id: res.message_id, role: "assistant", response: res },
-      ]);
-      onAnnounce("AirAware AI response ready.");
-    } catch {
-      onAnnounce("Unable to reach assistant endpoint. Please try again.");
-    } finally {
-      setSending(false);
-    }
-  };
+      try {
+        const res = await api.chatAssistant({
+          message: trimmed,
+          session_id: sessionIdRef.current,
+          latitude: location.latitude,
+          longitude: location.longitude,
+          location_name: location.name,
+          language: selectedLang,
+        });
+        sessionIdRef.current = res.session_id;
+        setSessionId(res.session_id);
+        setTurns((prev) => [
+          ...prev,
+          { id: res.message_id, role: "assistant", response: res },
+        ]);
+        onAnnounce("AirAware AI response ready.");
+      } catch {
+        onAnnounce("Unable to reach assistant endpoint. Please try again.");
+      } finally {
+        sendingRef.current = false;
+        setSending(false);
+      }
+    },
+    [location.latitude, location.longitude, location.name, selectedLang, onAnnounce]
+  );
 
   useEffect(() => {
     if (initialPrompt && initialPrompt.trim()) {
@@ -87,7 +100,7 @@ export function AssistantPage({
       onConsumeInitialPrompt();
       void sendMessage(q);
     }
-  }, [initialPrompt]);
+  }, [initialPrompt, onConsumeInitialPrompt, sendMessage]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

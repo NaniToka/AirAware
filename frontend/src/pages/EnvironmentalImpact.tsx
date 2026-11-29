@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Info, Scale } from "lucide-react";
 import {
   Bar,
@@ -59,9 +59,14 @@ export function EnvironmentalImpactPage({
     }
   }, [currentMode, altMode, distanceKm, tripsPerWeek, language, onAnnounce]);
 
+  const didInitRef = useRef(false);
+
   useEffect(() => {
-    void calculate();
-  }, []);
+    if (!didInitRef.current) {
+      didInitRef.current = true;
+      void calculate();
+    }
+  }, [calculate]);
 
   const chartData = result
     ? [

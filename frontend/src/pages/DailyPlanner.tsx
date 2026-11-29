@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CalendarCheck2, Clock, RefreshCw } from "lucide-react";
 import { DecisionTracePanel } from "../components/DecisionTracePanel";
 import { api } from "../services/api";
@@ -79,9 +79,14 @@ export function DailyPlannerPage({
     onAnnounce,
   ]);
 
+  const lastLocationIdRef = useRef<string | null>(null);
+
   useEffect(() => {
-    void generate();
-  }, [location.id]);
+    if (lastLocationIdRef.current !== location.id) {
+      lastLocationIdRef.current = location.id;
+      void generate();
+    }
+  }, [location.id, generate]);
 
   const badge = getAqiVisualMeta(plan?.aqi_category ?? "unknown");
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, Home, ShieldAlert } from "lucide-react";
 import { api } from "../services/api";
 import type {
@@ -69,9 +69,14 @@ export function IndoorAirPage({
     onAnnounce,
   ]);
 
+  const lastLocationIdRef = useRef<string | null>(null);
+
   useEffect(() => {
-    void evaluate();
-  }, [location.id]);
+    if (lastLocationIdRef.current !== location.id) {
+      lastLocationIdRef.current = location.id;
+      void evaluate();
+    }
+  }, [location.id, evaluate]);
 
   return (
     <div className="space-y-6">
