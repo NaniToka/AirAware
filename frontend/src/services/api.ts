@@ -103,7 +103,10 @@ async function requestJson<T>(
   }
 
   if (!response.ok) {
-    let message = `Request failed (${response.status})`;
+    let message =
+      response.status >= 500
+        ? `Backend API unavailable (${response.status}). Ensure FastAPI is running on port 8000.`
+        : `Request failed (${response.status})`;
     let code = "http_error";
     try {
       const payload = await response.json();
@@ -112,7 +115,7 @@ async function requestJson<T>(
         code = payload.error.code ?? code;
       }
     } catch {
-      // Keep fallback status message
+      // Keep fallback status message when proxy fails without JSON payload
     }
     throw new ApiClientError(message, response.status, code);
   }
