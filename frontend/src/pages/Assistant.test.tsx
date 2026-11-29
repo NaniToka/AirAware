@@ -72,4 +72,70 @@ describe("AssistantPage", () => {
     expect(await screen.findByText(/Postpone outdoor jogging/i)).toBeInTheDocument();
     spy.mockRestore();
   });
+
+  it("renders concise conversational bubble without 6-section wall for greetings", async () => {
+    const spy = vi.spyOn(api, "chatAssistant").mockResolvedValue({
+      session_id: "sess-2",
+      message_id: "msg-2",
+      language: "en",
+      structured_reply: {
+        reply_mode: "conversational",
+        direct_answer: "Hey! I'm AirAware AI for Kolkata.",
+        environmental_context: "US AQI 116",
+        personalized_recommendations: ["Should I go jogging outdoors this morning?"],
+        explanation: "Conversational response.",
+        sustainable_alternative: "Compare transit.",
+        data_limitations: "Open-Meteo.",
+        safety_disclaimer: "Guidance only.",
+      },
+      formatted_text: "Hey! I'm AirAware AI for Kolkata.",
+      sources: [],
+      decision_output: {
+        location: {
+          id: "kolkata",
+          name: "Kolkata",
+          country: "India",
+          latitude: 22.57,
+          longitude: 88.36,
+          timezone_name: "Asia/Kolkata",
+        },
+        situation_category: "sensitive",
+        stagnation_risk: "moderate",
+        data_status: "current",
+        official_advisory_action: "caution",
+        lowest_exposure_window: null,
+        recommendations: [],
+        trace_steps: [],
+        safety_constraints: [],
+      },
+      model_used: "deterministic-decision-engine",
+      used_fallback: true,
+      safety_checks_passed: true,
+      created_at: "2026-11-29T06:00:00+00:00",
+    });
+
+    render(
+      <AssistantPage
+        location={{
+          id: "kolkata",
+          name: "Kolkata",
+          country: "India",
+          latitude: 22.57,
+          longitude: 88.36,
+          timezone_name: "Asia/Kolkata",
+        }}
+        language="en"
+        onConsumeInitialPrompt={() => {}}
+        onAnnounce={() => {}}
+      />
+    );
+
+    const textarea = screen.getByLabelText(/Ask AirAware AI/i);
+    fireEvent.change(textarea, { target: { value: "hey hi" } });
+    fireEvent.keyDown(textarea, { key: "Enter", isComposing: false, keyCode: 13 });
+
+    expect(await screen.findByText(/Hey! I'm AirAware AI for Kolkata/i)).toBeInTheDocument();
+    expect(screen.queryByText(/1\. Direct Answer/i)).not.toBeInTheDocument();
+    spy.mockRestore();
+  });
 });

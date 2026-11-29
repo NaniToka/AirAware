@@ -177,6 +177,47 @@ export function AssistantPage({
           const res = turn.response;
           if (!res) return null;
           const r = res.structured_reply;
+          const engineBadge = res.used_fallback
+            ? "Smart Decision Engine"
+            : `Gemini (${res.model_used})`;
+
+          if (r.reply_mode === "conversational") {
+            return (
+              <article
+                key={turn.id}
+                className="max-w-2xl rounded-2xl rounded-es-sm border border-slate-800 bg-[#101a2e] p-4 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                    <Bot className="h-4 w-4" aria-hidden="true" />
+                    <span>AirAware AI</span>
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-400">
+                    {engineBadge}
+                  </span>
+                </div>
+
+                <p className="text-sm text-slate-100 leading-relaxed">{r.direct_answer}</p>
+
+                {r.personalized_recommendations.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {r.personalized_recommendations.map((hint) => (
+                      <button
+                        key={hint}
+                        type="button"
+                        onClick={() => void sendMessage(hint)}
+                        disabled={sending}
+                        className="rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-200 hover:bg-cyan-500/20"
+                      >
+                        {hint}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          }
+
           return (
             <article
               key={turn.id}
@@ -188,7 +229,7 @@ export function AssistantPage({
                   <span>AirAware AI • Safety Verified</span>
                 </span>
                 <span className="font-mono text-[11px] text-slate-400">
-                  {res.model_used}
+                  {engineBadge}
                 </span>
               </div>
 

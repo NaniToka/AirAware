@@ -265,6 +265,7 @@ export interface KnowledgeSourceCitation {
 }
 
 export interface StructuredAssistantReply {
+  reply_mode?: "conversational" | "advisory" | string;
   direct_answer: string;
   environmental_context: string;
   personalized_recommendations: string[];
