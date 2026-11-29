@@ -17,7 +17,7 @@ AirAware AI is a GenAI-powered environmental decision-support platform designed 
 
 - **Overview Dashboard**: Live radial AQI card, 6-pollutant WHO benchmark grid, winter stagnation weather card, 48h Recharts trajectory, 24h exposure heatmap, global city watchlist, interactive Leaflet preview, and explainable decision cards.
 - **Air Quality Analytics**: Deep-dive pollutant breakdown, plain-language explainers, and authoritative standard references.
-- **Smart Location Intelligence**: Global city search (Open-Meteo Geocoding + curated urban smog hotspots), optional browser geolocation, interactive Leaflet dark map with spatial grid markers, and multi-city comparison.
+- **Smart Location Intelligence**: Global city search (Open-Meteo Geocoding + curated urban smog hotspots), optional browser geolocation, interactive Leaflet map with spatial grid markers, and multi-city comparison.
 - **AI Personalized Daily Routine Planner**: Persona-adaptive (`student`, `family`, `working_professional`, `older_adult`, `community_organizer`) time-slotted routines aligned to live pollution peaks and commute schedules.
 - **Indoor Air Quality Assistant**: Household-specific guidance on window timing, HEPA filtration, kitchen exhaust, damp dusting, and indoor combustion sources.
 - **Sustainable Living & Environmental Impact Calculator**: Actionable low-cost alternatives across transport, household energy, and community initiatives, plus a transparent comparator (`Estimated emissions = Distance × Emission factor`) backed by DEFRA 2024 & WRI/IPCC benchmarks.

@@ -108,3 +108,19 @@ def test_unauthenticated_access_to_private_routes_is_rejected(client):
     assert client.get("/api/v1/preferences").status_code == 401
     assert client.get("/api/v1/assistant/sessions").status_code == 401
     assert client.get("/api/v1/planner/today").status_code == 401
+
+
+def test_oversized_preferences_payload_rejected_and_login_unknown_email_fails_cleanly(client):
+    session = client.post("/api/v1/auth/session").json()
+    headers = {"Authorization": f"Bearer {session['access_token']}"}
+    pref = client.get("/api/v1/preferences", headers=headers).json()
+
+    pref["indoor_resources"] = {f"key_{idx}": idx for idx in range(25)}
+    rejected = client.put("/api/v1/preferences", json=pref, headers=headers)
+    assert rejected.status_code == 422
+
+    login_err = client.post(
+        "/api/v1/auth/login",
+        json={"email": "nobody-registered@example.com", "password": "wrong-password-123"},
+    )
+    assert login_err.status_code == 401
