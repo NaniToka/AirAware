@@ -1,12 +1,11 @@
 """Daily Routine Planner routes with user-scoped plan persistence."""
 
-import asyncio
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.api.deps import ensure_user_preferences, get_current_user
+from app.api.deps import ensure_user_preferences, fetch_environmental_bundle, get_current_user
 from app.core.database import get_db
 from app.core.exceptions import AirAwareError
 from app.models.db_models import DailyPlan, User
@@ -32,10 +31,11 @@ async def create_daily_plan(
         longitude=body.longitude,
         location_name=body.location_name,
     )
-    aq, wx, trends = await asyncio.gather(
-        get_air_quality(location, include_stations=False),
-        get_weather(location),
-        get_trends(location, hours=48),
+    aq, wx, trends = await fetch_environmental_bundle(
+        location,
+        aq_fn=get_air_quality,
+        wx_fn=get_weather,
+        trends_fn=get_trends,
     )
 
     plan = generate_daily_plan(req=body, air_quality=aq, weather=wx, trends=trends)

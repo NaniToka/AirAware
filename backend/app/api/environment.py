@@ -1,11 +1,14 @@
 """Environmental telemetry, location search, trends, comparison, and knowledge routes."""
 
-import asyncio
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import get_optional_user
+from app.api.deps import (
+    build_user_context,
+    fetch_environmental_bundle,
+    get_optional_user,
+)
 from app.models.db_models import User
 from app.schemas.common import LocationRef
 from app.schemas.decision import DecisionEngineOutput
@@ -65,12 +68,15 @@ async def search_supported_locations(
 async def compare_supported_cities(
     cities: Optional[str] = Query(
         default=None,
+        max_length=256,
         description="Comma-separated supported city IDs (e.g. delhi,mumbai,hyderabad)",
     ),
 ) -> List[CityComparisonItem]:
     """Compare live air-quality and weather metrics across supported cities."""
     city_ids = (
-        [c.strip().lower() for c in cities.split(",") if c.strip()] if cities else None
+        [c.strip().lower() for c in cities.split(",") if c.strip()][:10]
+        if cities
+        else None
     )
     return await compare_cities(city_ids=city_ids)
 
@@ -98,25 +104,13 @@ async def evaluate_decision_context(
 ) -> DecisionEngineOutput:
     """Run the 6-step Contextual Environmental Decision Engine for the selected location."""
     location = resolve_location(latitude, longitude, city_id, location_name)
-    aq, wx, trends = await asyncio.gather(
-        get_air_quality(location, include_stations=False),
-        get_weather(location),
-        get_trends(location, hours=48),
+    aq, wx, trends = await fetch_environmental_bundle(
+        location,
+        aq_fn=get_air_quality,
+        wx_fn=get_weather,
+        trends_fn=get_trends,
     )
-    user_context = {}
-    if user and user.preferences:
-        pref = user.preferences
-        user_context = {
-            "persona": pref.persona,
-            "commute_mode": pref.commute_mode,
-            "intensity": (pref.activity_preferences or {}).get("intensity", "moderate"),
-            "has_air_purifier": (pref.indoor_resources or {}).get(
-                "has_air_purifier", False
-            ),
-            "cooking_smoke_level": (pref.indoor_resources or {}).get(
-                "cooking_smoke_level", "moderate"
-            ),
-        }
+    user_context = build_user_context(user.preferences) if user else {}
     return run_decision_engine(aq, wx, user_context=user_context, trends=trends)
 
 

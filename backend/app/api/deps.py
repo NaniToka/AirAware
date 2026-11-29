@@ -1,6 +1,7 @@
-"""Shared FastAPI dependencies for user authentication, isolation, and preferences."""
+"""Shared FastAPI dependencies for user authentication, isolation, and environmental bundles."""
 
-from typing import Optional
+import asyncio
+from typing import Any, Awaitable, Callable, Dict, Optional, Tuple
 
 from fastapi import Depends, Header
 from sqlalchemy.orm import Session
@@ -10,6 +11,7 @@ from app.core.exceptions import UnauthorizedAccessError
 from app.core.security import decode_session_token, extract_bearer_token
 from app.models.db_models import User, UserPreference
 from app.schemas.common import LocationRef, SupportedLanguage
+from app.schemas.environment import AirQualityResponse, TrendsResponse, WeatherResponse
 from app.schemas.user import UserPreferencesPayload
 
 
@@ -22,6 +24,40 @@ def ensure_user_preferences(db: Session, user: User) -> UserPreference:
     db.commit()
     db.refresh(pref)
     return pref
+
+
+def build_user_context(pref: Optional[UserPreference]) -> Dict[str, Any]:
+    """Extract normalized lifestyle and household context dictionary from UserPreference."""
+    if pref is None:
+        return {}
+    activity = pref.activity_preferences or {}
+    indoor = pref.indoor_resources or {}
+    return {
+        "persona": pref.persona,
+        "commute_mode": pref.commute_mode,
+        "commute_duration_minutes": pref.commute_duration_minutes,
+        "work_schedule": pref.work_schedule,
+        "intensity": activity.get("intensity", "moderate"),
+        "has_air_purifier": indoor.get("has_air_purifier", False),
+        "cooking_smoke_level": indoor.get("cooking_smoke_level", "moderate"),
+    }
+
+
+async def fetch_environmental_bundle(
+    location: LocationRef,
+    aq_fn: Callable[..., Awaitable[AirQualityResponse]],
+    wx_fn: Callable[..., Awaitable[WeatherResponse]],
+    trends_fn: Callable[..., Awaitable[TrendsResponse]],
+    include_stations: bool = False,
+    hours: int = 48,
+) -> Tuple[AirQualityResponse, WeatherResponse, TrendsResponse]:
+    """Fetch air quality, weather, and trends concurrently for a location."""
+    aq, wx, trends = await asyncio.gather(
+        aq_fn(location, include_stations=include_stations),
+        wx_fn(location),
+        trends_fn(location, hours=hours),
+    )
+    return aq, wx, trends
 
 
 def preferences_to_payload(user: User, pref: UserPreference) -> UserPreferencesPayload:

@@ -1,8 +1,10 @@
 """Gemini GenAI orchestration service with structured validation and deterministic fallback."""
 
 import asyncio
+import hashlib
 import json
 import logging
+import threading
 from typing import Any, Dict, List, Tuple
 
 from app.core.config import get_settings
@@ -21,13 +23,28 @@ from app.services.knowledge_base import KnowledgeDocument, retrieve_knowledge
 
 logger = logging.getLogger(__name__)
 
+_genai_clients: Dict[str, Any] = {}
+_genai_lock = threading.Lock()
+
+
+def _get_genai_client(api_key: str):
+    """Reuse a single GenAI client per API key to avoid per-call session construction."""
+    key_digest = hashlib.sha256(api_key.encode("utf-8")).hexdigest()
+    with _genai_lock:
+        client = _genai_clients.get(key_digest)
+        if client is None:
+            from google import genai
+
+            client = genai.Client(api_key=api_key)
+            _genai_clients[key_digest] = client
+        return client
+
 
 def _invoke_gemini_sync(prompt: str, api_key: str, model_name: str) -> str:
     """Invoke Google GenAI SDK synchronously (run in worker thread under timeout)."""
-    from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = _get_genai_client(api_key)
     response = client.models.generate_content(
         model=model_name,
         contents=prompt,
@@ -39,6 +56,30 @@ def _invoke_gemini_sync(prompt: str, api_key: str, model_name: str) -> str:
         ),
     )
     return response.text or ""
+
+
+def _build_validated_fallback(
+    *,
+    user_question: str,
+    language: SupportedLanguage,
+    air_quality: AirQualityResponse,
+    weather: WeatherResponse,
+    decision: DecisionEngineOutput,
+    user_context: Dict[str, Any],
+    docs: List[KnowledgeDocument],
+    model_label: str,
+) -> Tuple[StructuredAssistantReply, List[KnowledgeDocument], str, bool, bool]:
+    """Generate and safety-validate the deterministic fallback response."""
+    fallback = build_deterministic_reply(
+        user_question=user_question,
+        language=language,
+        air_quality=air_quality,
+        weather=weather,
+        decision=decision,
+        user_context=user_context,
+    )
+    passed, _ = validate_ai_reply(fallback, air_quality)
+    return fallback, docs, model_label, True, passed
 
 
 async def generate_grounded_assistant_reply(
@@ -59,16 +100,16 @@ async def generate_grounded_assistant_reply(
     settings = get_settings()
 
     if conv_intent is not None or not settings.gemini_api_key.strip():
-        fallback = build_deterministic_reply(
+        return _build_validated_fallback(
             user_question=user_question,
             language=language,
             air_quality=air_quality,
             weather=weather,
             decision=decision,
             user_context=user_context,
+            docs=docs,
+            model_label="deterministic-decision-engine",
         )
-        passed, _ = validate_ai_reply(fallback, air_quality)
-        return fallback, docs, "deterministic-decision-engine", True, passed
 
     prompt = build_rag_user_prompt(
         user_question=user_question,
@@ -95,28 +136,29 @@ async def generate_grounded_assistant_reply(
         passed, violations = validate_ai_reply(candidate, air_quality)
         if not passed:
             logger.warning("Gemini reply failed safety verification: %s", violations)
-            fallback = build_deterministic_reply(
+            return _build_validated_fallback(
                 user_question=user_question,
                 language=language,
                 air_quality=air_quality,
                 weather=weather,
                 decision=decision,
                 user_context=user_context,
+                docs=docs,
+                model_label="deterministic-safety-fallback",
             )
-            return fallback, docs, "deterministic-safety-fallback", True, True
         return candidate, docs, settings.gemini_model, False, True
     except Exception as exc:
         logger.warning(
             "Gemini generation failed or timed out (%s); using deterministic fallback.",
             type(exc).__name__,
         )
-        fallback = build_deterministic_reply(
+        return _build_validated_fallback(
             user_question=user_question,
             language=language,
             air_quality=air_quality,
             weather=weather,
             decision=decision,
             user_context=user_context,
+            docs=docs,
+            model_label="deterministic-fallback",
         )
-        passed, _ = validate_ai_reply(fallback, air_quality)
-        return fallback, docs, "deterministic-fallback", True, passed

@@ -1,9 +1,8 @@
 """Indoor Air Quality Assistant route."""
 
-import asyncio
-
 from fastapi import APIRouter
 
+from app.api.deps import fetch_environmental_bundle
 from app.schemas.lifestyle import IndoorGuidanceRequest, IndoorGuidanceResponse
 from app.services.air_quality import get_air_quality
 from app.services.indoor_guidance import build_indoor_guidance
@@ -24,9 +23,10 @@ async def get_indoor_guidance(
         longitude=body.longitude,
         location_name=body.location_name,
     )
-    aq, wx, trends = await asyncio.gather(
-        get_air_quality(location, include_stations=False),
-        get_weather(location),
-        get_trends(location, hours=48),
+    aq, wx, trends = await fetch_environmental_bundle(
+        location,
+        aq_fn=get_air_quality,
+        wx_fn=get_weather,
+        trends_fn=get_trends,
     )
     return build_indoor_guidance(req=body, air_quality=aq, weather=wx, trends=trends)

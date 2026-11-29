@@ -1,13 +1,17 @@
 """Conversational GenAI assistant routes with strict session ownership."""
 
-import asyncio
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.api.deps import ensure_user_preferences, get_current_user
+from app.api.deps import (
+    build_user_context,
+    ensure_user_preferences,
+    fetch_environmental_bundle,
+    get_current_user,
+)
 from app.core.database import get_db
 from app.core.exceptions import AirAwareError
 from app.core.security import assert_resource_owner
@@ -63,21 +67,13 @@ async def chat_with_assistant(
         except ValueError:
             lang = SupportedLanguage.EN
 
-    aq, wx, trends = await asyncio.gather(
-        get_air_quality(location, include_stations=False),
-        get_weather(location),
-        get_trends(location, hours=48),
+    aq, wx, trends = await fetch_environmental_bundle(
+        location,
+        aq_fn=get_air_quality,
+        wx_fn=get_weather,
+        trends_fn=get_trends,
     )
-
-    user_context: Dict[str, Any] = {
-        "persona": pref.persona,
-        "commute_mode": pref.commute_mode,
-        "commute_duration_minutes": pref.commute_duration_minutes,
-        "work_schedule": pref.work_schedule,
-        "intensity": (pref.activity_preferences or {}).get("intensity", "moderate"),
-        "has_air_purifier": (pref.indoor_resources or {}).get("has_air_purifier", False),
-        "cooking_smoke_level": (pref.indoor_resources or {}).get("cooking_smoke_level", "moderate"),
-    }
+    user_context = build_user_context(pref)
 
     decision = run_decision_engine(aq, wx, user_context=user_context, trends=trends)
     structured_reply, docs, model_used, used_fallback, safety_passed = (
@@ -152,12 +148,13 @@ def get_chat_session_messages(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
-    """Return message history for a session after verifying ownership."""
+    """Return chronological message history for a session after verifying ownership."""
     session = db.get(ChatSession, session_id)
     if session is None:
         raise AirAwareError("Chat session not found.", code="not_found", status_code=404)
     assert_resource_owner(session.user_id, current_user.id)
 
+    ordered_messages = sorted(session.messages, key=lambda msg: msg.created_at)
     return {
         "id": session.id,
         "title": session.title,
@@ -170,6 +167,6 @@ def get_chat_session_messages(
                 "structured_payload": msg.structured_payload,
                 "created_at": msg.created_at.isoformat(),
             }
-            for msg in session.messages
+            for msg in ordered_messages
         ],
     }
