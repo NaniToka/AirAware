@@ -123,8 +123,12 @@ class KnowledgeSourceCitation(BaseModel):
 
 
 class StructuredAssistantReply(BaseModel):
-    """Structured 6-section grounded response returned by the GenAI assistant."""
+    """Structured grounded response returned by the GenAI assistant."""
 
+    reply_mode: str = Field(
+        default="advisory",
+        description="'conversational' for greetings/small-talk, 'advisory' for 6-part environmental guidance.",
+    )
     direct_answer: str
     environmental_context: str
     personalized_recommendations: List[str]

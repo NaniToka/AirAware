@@ -14,6 +14,7 @@ from app.services.ai_prompts import (
     SYSTEM_PROMPT,
     build_deterministic_reply,
     build_rag_user_prompt,
+    detect_conversational_intent,
 )
 from app.services.ai_safety import validate_ai_reply
 from app.services.knowledge_base import KnowledgeDocument, retrieve_knowledge
@@ -53,10 +54,11 @@ async def generate_grounded_assistant_reply(
     Returns:
         (structured_reply, retrieved_docs, model_used, used_fallback, safety_passed)
     """
-    docs = retrieve_knowledge(user_question, top_k=3)
+    conv_intent = detect_conversational_intent(user_question)
+    docs = [] if conv_intent is not None else retrieve_knowledge(user_question, top_k=3)
     settings = get_settings()
 
-    if not settings.gemini_api_key.strip():
+    if conv_intent is not None or not settings.gemini_api_key.strip():
         fallback = build_deterministic_reply(
             user_question=user_question,
             language=language,
